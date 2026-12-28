@@ -9,7 +9,7 @@ A public creative-production workspace for QTaraz-related educational and brand 
 | [01 — فروش یا سود؟](concepts/01-sales-vs-profit/) | Cinematic retail story | Draft; render pending |
 | [02 — اختلاف قفسه و موجودی](concepts/02-inventory-mismatch/) | Realistic problem/solution | Prototype v01 rendered; pending managerial review |
 | [03 — فروشگاه در یک قاب](concepts/03-mobile-retail-concept/) | 3D concept motion | Draft; render pending |
-| [04 — سؤال‌های کالابرگ](concepts/04-voucher-questions/) | Educational visual explainer | Draft; render pending |
+| [04 — سؤال‌های کالابرگ](concepts/04-voucher-questions/) | Educational visual explainer | Prototype v01 rendered; pending managerial review |
 
 Start with [GROK_HANDOFF.md](GROK_HANDOFF.md). Read [AGENTS.md](AGENTS.md) before generating, changing, or publishing assets.
 
