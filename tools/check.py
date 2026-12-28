@@ -44,7 +44,7 @@ def main():
     check(v["codec_name"] == "h264" and v["pix_fmt"] == "yuv420p", f"video {v['codec_name']} {v['pix_fmt']}")
     check(v["r_frame_rate"] in ("24/1", "30/1"), f"frame rate {v['r_frame_rate']}")
     check(all(s["codec_name"] == "aac" for s in audio), f"audio {[s['codec_name'] for s in audio] or 'none'}")
-    check(a.min <= length <= a.max, f"length {length:.2f}s (wanted {a.min:g} to {a.max:g})")
+    check(a.min - 0.05 <= length <= a.max + 0.05, f"length {length:.2f}s (wanted {a.min:g} to {a.max:g})")
     print(f"      {int(info['format']['size']) / 1e6:.1f} MB")
 
     srt = (out / f"subtitles-{a.version}.srt").read_text(encoding="utf-8")

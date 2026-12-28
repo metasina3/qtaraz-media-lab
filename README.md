@@ -15,6 +15,8 @@ Start with [GROK_HANDOFF.md](GROK_HANDOFF.md). Read [AGENTS.md](AGENTS.md) befor
 
 Only public-safe creative material belongs here. Do not add internal source documents, contracts, customer data, unreleased product interfaces, credentials, or unpublished commercial claims. Do not post to social platforms automatically.
 
+Production tools and workflow: [docs/production.md](docs/production.md).
+
 ## Output layout
 
 For each concept, retain the prompt and editable caption; store approved export, thumbnail, SRT, and metadata in `output/`. Use versioned filenames and keep export size suitable for Git. If an MP4 is too large, use Git LFS or an authorized release asset and record its stable download link.
