@@ -1,0 +1,121 @@
+{
+  "concept": "06-voucher-readiness-infographic",
+  "title": "آمادگی فروشگاه برای کالابرگ",
+  "source": {
+    "repository": "metasina3/qtaraz-media-lab",
+    "ref": "creative/visual-content-v1",
+    "files": [
+      "concepts/06-voucher-readiness-infographic/brief.md",
+      "concepts/06-voucher-readiness-infographic/prompt.md"
+    ]
+  },
+  "status": "Prototype v01; pending managerial review; not for publication",
+  "canvas": {
+    "width": 1080,
+    "height": 1350,
+    "format": "PNG",
+    "direction": "rtl",
+    "language": "fa",
+    "margin": 72
+  },
+  "palette": {
+    "navy": "#0F1E3A",
+    "deepNavy": "#0B1528",
+    "white": "#FFFFFF",
+    "offWhite": "#F8FAFC",
+    "blue": "#2563EB",
+    "pale": "#E8EEF8",
+    "inkMuted": "#3F4D63",
+    "lightMuted": "#CBD5E1"
+  },
+  "typography": {
+    "family": "Vazirmatn",
+    "weights": [
+      400,
+      500,
+      700,
+      800
+    ],
+    "letterSpacing": 0
+  },
+  "brandText": "QTaraz",
+  "cover": {
+    "file": "cover-v01.png",
+    "sameAs": "slide-01.png"
+  },
+  "slides": [
+    {
+      "id": "slide-01",
+      "theme": "dark",
+      "illustration": "checklist",
+      "label": "سه پرسش برای آمادگی فروشگاه",
+      "headline": [
+        "قبل از راه‌اندازی",
+        "کالابرگ در فروشگاهت،",
+        "این سه سؤال رو بپرس."
+      ],
+      "highlightLine": 2,
+      "body": [],
+      "footerNote": "ورق بزنید",
+      "order": 1,
+      "indicator": "1/4",
+      "output": "slide-01.png"
+    },
+    {
+      "id": "slide-02",
+      "theme": "light",
+      "illustration": "sources",
+      "label": "سؤال اول",
+      "headline": [
+        "شرایط پذیرندگی چیه؟"
+      ],
+      "body": [
+        "ضوابط روز و منابع رسمی رو بررسی کن."
+      ],
+      "footerNote": "ورق بزنید",
+      "order": 2,
+      "indicator": "2/4",
+      "output": "slide-02.png"
+    },
+    {
+      "id": "slide-03",
+      "theme": "light",
+      "illustration": "equipment",
+      "label": "سؤال دوم",
+      "headline": [
+        "چه تجهیزات و نرم‌افزاری لازمه؟"
+      ],
+      "body": [
+        "سازگاری و شرایط استفاده رو پیش از تهیه بررسی کن."
+      ],
+      "footerNote": "ورق بزنید",
+      "order": 3,
+      "indicator": "3/4",
+      "output": "slide-03.png"
+    },
+    {
+      "id": "slide-04",
+      "theme": "dark",
+      "illustration": "receipt",
+      "label": "سؤال سوم",
+      "headline": [
+        "ثبت و پیگیری تراکنش",
+        "چطور انجام می‌شه؟"
+      ],
+      "body": [
+        "برای راه‌اندازی، کدوم بخش برات مبهمه؟"
+      ],
+      "footerNote": "محتوای آموزشی",
+      "order": 4,
+      "indicator": "4/4",
+      "output": "slide-04.png"
+    }
+  ],
+  "originalPrompt": "Produce four polished 1080×1350 Persian RTL Instagram infographic panels for Iranian shop owners asking about electronic voucher readiness. Use minimal original illustrations of a checklist, generic retail equipment, and an abstract receipt. Make the question on each panel large and explicit. Use a consistent editorial grid, navy/white palette with restrained electric-blue accent. Do not add official governmental or payment marks, unverified answers, eligibility criteria, product UI, card data, or legal claims. Set Persian glyphs correctly in post; follow the brief exactly. Deliver separate PNGs in order, editable source or reproducible layout specification, caption, metadata and QC report.",
+  "originalCopy": [
+    "قبل از راه‌اندازی کالابرگ در فروشگاهت، این سه سؤال رو بپرس.",
+    "شرایط پذیرندگی چیه؟ — ضوابط روز و منابع رسمی رو بررسی کن.",
+    "چه تجهیزات و نرم‌افزاری لازمه؟ — سازگاری و شرایط استفاده رو پیش از تهیه بررسی کن.",
+    "ثبت و پیگیری تراکنش چطور انجام می‌شه؟ — برای راه‌اندازی، کدوم بخش برات مبهمه؟"
+  ]
+}
