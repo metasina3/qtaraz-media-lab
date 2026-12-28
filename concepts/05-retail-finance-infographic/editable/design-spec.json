@@ -1,0 +1,159 @@
+{
+  "concept": "05-retail-finance-infographic",
+  "title": "فروش، سود، نقدینگی",
+  "version": "v01",
+  "status": "Prototype v01; pending managerial review",
+  "source": {
+    "repository": "metasina3/qtaraz-media-lab",
+    "ref": "creative/visual-content-v1",
+    "files": [
+      "concepts/05-retail-finance-infographic/brief.md",
+      "concepts/05-retail-finance-infographic/prompt.md"
+    ]
+  },
+  "canvas": {
+    "width": 1080,
+    "height": 1350,
+    "format": "png",
+    "direction": "rtl",
+    "language": "fa"
+  },
+  "grid": {
+    "marginX": 72,
+    "marginTop": 60,
+    "marginBottom": 52,
+    "columns": 12,
+    "gutter": 24,
+    "contentWidth": 936,
+    "panelRadius": 32
+  },
+  "font": {
+    "family": "Vazirmatn",
+    "directory": "fonts",
+    "files": {
+      "400": "Vazirmatn-Regular.ttf",
+      "500": "Vazirmatn-Medium.ttf",
+      "700": "Vazirmatn-Bold.ttf",
+      "800": "Vazirmatn-ExtraBold.ttf"
+    }
+  },
+  "palette": {
+    "navy": "#0F1E3A",
+    "deep": "#0B1528",
+    "white": "#FFFFFF",
+    "offwhite": "#F8FAFC",
+    "blue": "#2563EB",
+    "blueLight": "#BFDBFE",
+    "bluePale": "#E8EFFD",
+    "slate": "#475569",
+    "line": "#DCE3ED",
+    "neutral": "#E8EDF3",
+    "darkLine": "#2A3B59",
+    "darkMuted": "#CBD5E1"
+  },
+  "cover": {
+    "file": "cover-v01.png",
+    "sameAs": "slide-01.png"
+  },
+  "common": {
+    "series": "فروش، سود، نقدینگی",
+    "diagramNote": "نمودار مفهومی",
+    "swipe": "ورق بزنید"
+  },
+  "slides": [
+    {
+      "id": "slide-01",
+      "order": 1,
+      "theme": "dark",
+      "titleLines": [
+        "فروش بالا",
+        "همیشه یعنی سود بالا؟"
+      ],
+      "highlightLine": 1,
+      "labels": {
+        "receipt": "رسید فروش",
+        "incoming": "پول ورودی",
+        "remaining": "پول باقی‌مانده"
+      },
+      "diagramTop": 480
+    },
+    {
+      "id": "slide-02",
+      "order": 2,
+      "theme": "light",
+      "titleLines": [
+        "فروش"
+      ],
+      "bodyLines": [
+        "مبلغی که از فروش کالا و خدمات به دست میاد."
+      ],
+      "labels": {
+        "goods": "فروش کالا",
+        "services": "فروش خدمات",
+        "till": "صندوق فروشگاه"
+      },
+      "diagramTop": 414
+    },
+    {
+      "id": "slide-03",
+      "order": 3,
+      "theme": "light",
+      "titleLines": [
+        "سود"
+      ],
+      "bodyLines": [
+        "درآمد منهای هزینه‌ها؛",
+        "برای فهم سود واقعی باید هزینه‌ها هم بررسی بشن."
+      ],
+      "labels": {
+        "revenue": "درآمد",
+        "expenses": "هزینه‌ها",
+        "profit": "سود"
+      },
+      "diagramTop": 414
+    },
+    {
+      "id": "slide-04",
+      "order": 4,
+      "theme": "dark",
+      "titleLines": [
+        "نقدینگی"
+      ],
+      "bodyLines": [
+        "پولی که در دسترس کسب‌وکار قرار داره؛",
+        "سود و نقدینگی همیشه یکسان نیستن."
+      ],
+      "labels": {
+        "available": "پول در دسترس",
+        "profit": "سود",
+        "liquidity": "نقدینگی",
+        "sales": "فروش"
+      },
+      "cta": "شما کدوم رو بیشتر بررسی می‌کنید؟",
+      "diagramTop": 432
+    }
+  ],
+  "typography": {
+    "coverTitle": {
+      "size": 100,
+      "weight": 800,
+      "lineHeight": 1.34
+    },
+    "slideTitle": {
+      "size": 96,
+      "weight": 800,
+      "lineHeight": 1.28
+    },
+    "body": {
+      "size": 36,
+      "weight": 500,
+      "lineHeight": 1.5
+    },
+    "letterSpacing": 0
+  },
+  "editing": {
+    "copyAndPalette": "Edit design-spec.json, then run node render.js.",
+    "diagrams": "Diagram geometry and CSS are defined in render.js. Individual HTML files can also be edited directly and exported with node render.js --existing.",
+    "note": "Typography values here document the CSS in render.js; change render.js to alter those font sizes."
+  }
+}
