@@ -1,0 +1,582 @@
+{
+  "01-sales-vs-profit": {
+    "duration": 24.0,
+    "video": {
+      "path": "/workspace/qtaraz-media-lab/batch2/reels-01-04-v02/01-sales-vs-profit/output/video-v02.mp4",
+      "bytes": 11912220,
+      "sha256": "b233c7d3d0fda757ccbf7a1a22a5b32005a08d476254d1416857d9e2cf1704ff",
+      "width": 1080,
+      "height": 1920,
+      "fps": "30/1",
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_sample_rate": "48000",
+      "audio_channels": 2,
+      "audio_duration": 24.0,
+      "mp4_atoms": [
+        "ftyp",
+        "moov",
+        "free",
+        "mdat"
+      ],
+      "video_stream_sha256": "SHA256=088f5a1b9c730aef2003183c9d43368ef12e47132548d71fb91a257cdfe6285f",
+      "video_identical_to_v01": true,
+      "loudness": {
+        "lufs": -16.01,
+        "true_peak_dbtp": -4.05,
+        "lra": 12.5
+      },
+      "volume": {
+        "mean_volume": -20.0,
+        "max_volume": -4.1
+      }
+    },
+    "voiceover": {
+      "path": "/workspace/qtaraz-media-lab/batch2/reels-01-04-v02/01-sales-vs-profit/output/voiceover-v02.wav",
+      "bytes": 2304044,
+      "sha256": "4a14c2b22e57bad14dd0403cf4b30807f0ffc2f71d54ad4bc57f963d252cc838",
+      "duration": 24.0,
+      "channels": 1,
+      "sample_rate": 48000,
+      "bits": 16,
+      "frames": 1152000,
+      "clipped_samples": 0,
+      "loudness": {
+        "lufs": -16.03,
+        "true_peak_dbtp": -2.09,
+        "lra": 5.7
+      },
+      "volume": {
+        "mean_volume": -18.1,
+        "max_volume": -2.5
+      }
+    },
+    "original_ambient": {
+      "loudness": {
+        "lufs": -30.22,
+        "true_peak_dbtp": -17.58,
+        "lra": 1.6
+      },
+      "volume": {
+        "mean_volume": -31.8,
+        "max_volume": -17.6
+      }
+    },
+    "ambient_in_mix": {
+      "lufs": -29.0,
+      "true_peak_dbtp": -16.48,
+      "lra": 1.6
+    },
+    "cues": [
+      {
+        "index": 1,
+        "window": [
+          0.0,
+          2.5
+        ],
+        "detected_speech": [
+          0.11,
+          2.14
+        ],
+        "rate_percent": 0,
+        "rms_dbfs": -15.63,
+        "source_correlation": 0.95997,
+        "ending_correlation": 0.99055,
+        "mix_correlation": 0.98253
+      },
+      {
+        "index": 2,
+        "window": [
+          2.5,
+          8.0
+        ],
+        "detected_speech": [
+          2.6,
+          5.32
+        ],
+        "rate_percent": 0,
+        "rms_dbfs": -15.61,
+        "source_correlation": 0.95032,
+        "ending_correlation": 0.99995,
+        "mix_correlation": 0.98603
+      },
+      {
+        "index": 3,
+        "window": [
+          8.0,
+          17.0
+        ],
+        "detected_speech": [
+          8.11,
+          12.15
+        ],
+        "rate_percent": 0,
+        "rms_dbfs": -15.11,
+        "source_correlation": 0.95288,
+        "ending_correlation": 0.99426,
+        "mix_correlation": 0.9852
+      },
+      {
+        "index": 4,
+        "window": [
+          17.0,
+          21.0
+        ],
+        "detected_speech": [
+          17.11,
+          19.82
+        ],
+        "rate_percent": 0,
+        "rms_dbfs": -15.81,
+        "source_correlation": 0.93771,
+        "ending_correlation": 0.99441,
+        "mix_correlation": 0.98252
+      },
+      {
+        "index": 5,
+        "window": [
+          21.0,
+          24.0
+        ],
+        "detected_speech": [
+          21.1,
+          22.41
+        ],
+        "rate_percent": 0,
+        "rms_dbfs": -16.0,
+        "source_correlation": 0.94761,
+        "ending_correlation": 0.98475,
+        "mix_correlation": 0.98342
+      }
+    ],
+    "originals_unchanged": true,
+    "full_decode": "passed"
+  },
+  "02-inventory-mismatch": {
+    "duration": 22.0,
+    "video": {
+      "path": "/workspace/qtaraz-media-lab/batch2/reels-01-04-v02/02-inventory-mismatch/output/video-v02.mp4",
+      "bytes": 10735049,
+      "sha256": "460670292666fd7130d10a111a649a0178dc74bc5e7476769f487be3add519dd",
+      "width": 1080,
+      "height": 1920,
+      "fps": "30/1",
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_sample_rate": "48000",
+      "audio_channels": 2,
+      "audio_duration": 22.0,
+      "mp4_atoms": [
+        "ftyp",
+        "moov",
+        "free",
+        "mdat"
+      ],
+      "video_stream_sha256": "SHA256=e7529d661c8045ffb8569bef2c72648c696657accb580a6647fc81df26c93206",
+      "video_identical_to_v01": true,
+      "loudness": {
+        "lufs": -16.11,
+        "true_peak_dbtp": -4.35,
+        "lra": 6.5
+      },
+      "volume": {
+        "mean_volume": -20.0,
+        "max_volume": -4.4
+      }
+    },
+    "voiceover": {
+      "path": "/workspace/qtaraz-media-lab/batch2/reels-01-04-v02/02-inventory-mismatch/output/voiceover-v02.wav",
+      "bytes": 2112044,
+      "sha256": "800891c6e6411ad0a567cb0875959a63815375090f632355d4cabfb573e3365d",
+      "duration": 22.0,
+      "channels": 1,
+      "sample_rate": 48000,
+      "bits": 16,
+      "frames": 1056000,
+      "clipped_samples": 0,
+      "loudness": {
+        "lufs": -16.0,
+        "true_peak_dbtp": -2.38,
+        "lra": 4.5
+      },
+      "volume": {
+        "mean_volume": -17.4,
+        "max_volume": -2.4
+      }
+    },
+    "original_ambient": {
+      "loudness": {
+        "lufs": -29.13,
+        "true_peak_dbtp": -11.59,
+        "lra": 3.1
+      },
+      "volume": {
+        "mean_volume": -31.5,
+        "max_volume": -11.6
+      }
+    },
+    "ambient_in_mix": {
+      "lufs": -28.99,
+      "true_peak_dbtp": -11.83,
+      "lra": 2.4
+    },
+    "cues": [
+      {
+        "index": 1,
+        "window": [
+          0.0,
+          2.5
+        ],
+        "detected_speech": [
+          0.11,
+          1.7
+        ],
+        "rate_percent": 0,
+        "rms_dbfs": -15.59,
+        "source_correlation": 0.97619,
+        "ending_correlation": 0.99683,
+        "mix_correlation": 0.98066
+      },
+      {
+        "index": 2,
+        "window": [
+          2.5,
+          9.0
+        ],
+        "detected_speech": [
+          2.6,
+          6.56
+        ],
+        "rate_percent": 0,
+        "rms_dbfs": -15.12,
+        "source_correlation": 0.95926,
+        "ending_correlation": 0.9957,
+        "mix_correlation": 0.98151
+      },
+      {
+        "index": 3,
+        "window": [
+          9.0,
+          16.0
+        ],
+        "detected_speech": [
+          9.1,
+          13.07
+        ],
+        "rate_percent": 0,
+        "rms_dbfs": -15.42,
+        "source_correlation": 0.97048,
+        "ending_correlation": 0.99596,
+        "mix_correlation": 0.97974
+      },
+      {
+        "index": 4,
+        "window": [
+          16.0,
+          19.0
+        ],
+        "detected_speech": [
+          16.05,
+          18.82
+        ],
+        "rate_percent": 10,
+        "rms_dbfs": -15.59,
+        "source_correlation": 0.94767,
+        "ending_correlation": 0.99636,
+        "mix_correlation": 0.98247
+      },
+      {
+        "index": 5,
+        "window": [
+          19.0,
+          22.0
+        ],
+        "detected_speech": [
+          19.1,
+          20.23
+        ],
+        "rate_percent": 0,
+        "rms_dbfs": -16.14,
+        "source_correlation": 0.96643,
+        "ending_correlation": 0.99222,
+        "mix_correlation": 0.98177
+      }
+    ],
+    "originals_unchanged": true,
+    "full_decode": "passed"
+  },
+  "03-mobile-retail-concept": {
+    "duration": 20.0,
+    "video": {
+      "path": "/workspace/qtaraz-media-lab/batch2/reels-01-04-v02/03-mobile-retail-concept/output/video-v02.mp4",
+      "bytes": 3445060,
+      "sha256": "0f5b3132f3d0552cf156164dc29194ff6624e67e9699343b9f4f8c608d47e6be",
+      "width": 1080,
+      "height": 1920,
+      "fps": "30/1",
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_sample_rate": "48000",
+      "audio_channels": 2,
+      "audio_duration": 20.0,
+      "mp4_atoms": [
+        "ftyp",
+        "moov",
+        "free",
+        "mdat"
+      ],
+      "video_stream_sha256": "SHA256=257cabb022f9f8ee11376fe25116c2d0f5ba47bb4daf7159a5da70fbde11eb0a",
+      "video_identical_to_v01": true,
+      "loudness": {
+        "lufs": -16.08,
+        "true_peak_dbtp": -3.53,
+        "lra": 19.0
+      },
+      "volume": {
+        "mean_volume": -20.9,
+        "max_volume": -3.5
+      }
+    },
+    "voiceover": {
+      "path": "/workspace/qtaraz-media-lab/batch2/reels-01-04-v02/03-mobile-retail-concept/output/voiceover-v02.wav",
+      "bytes": 1920044,
+      "sha256": "ce96c0802c9e6c082a95c2f6129e1df6d054aae79f96dab4db61c0c692eabb23",
+      "duration": 20.0,
+      "channels": 1,
+      "sample_rate": 48000,
+      "bits": 16,
+      "frames": 960000,
+      "clipped_samples": 0,
+      "loudness": {
+        "lufs": -16.0,
+        "true_peak_dbtp": -2.49,
+        "lra": 10.3
+      },
+      "volume": {
+        "mean_volume": -18.3,
+        "max_volume": -2.5
+      }
+    },
+    "original_ambient": {
+      "loudness": {
+        "lufs": -28.62,
+        "true_peak_dbtp": -8.86,
+        "lra": 14.9
+      },
+      "volume": {
+        "mean_volume": -33.6,
+        "max_volume": -8.9
+      }
+    },
+    "ambient_in_mix": {
+      "lufs": -29.01,
+      "true_peak_dbtp": -8.51,
+      "lra": 17.7
+    },
+    "cues": [
+      {
+        "index": 1,
+        "window": [
+          0.0,
+          3.5
+        ],
+        "detected_speech": [
+          0.11,
+          2.52
+        ],
+        "rate_percent": 0,
+        "rms_dbfs": -15.63,
+        "source_correlation": 0.96648,
+        "ending_correlation": 0.99874,
+        "mix_correlation": 0.98929
+      },
+      {
+        "index": 2,
+        "window": [
+          10.0,
+          16.0
+        ],
+        "detected_speech": [
+          10.11,
+          13.56
+        ],
+        "rate_percent": 0,
+        "rms_dbfs": -15.01,
+        "source_correlation": 0.96499,
+        "ending_correlation": 0.99641,
+        "mix_correlation": 0.99127
+      },
+      {
+        "index": 3,
+        "window": [
+          16.0,
+          20.0
+        ],
+        "detected_speech": [
+          16.11,
+          19.7
+        ],
+        "rate_percent": 0,
+        "rms_dbfs": -14.98,
+        "source_correlation": 0.97588,
+        "ending_correlation": 0.99854,
+        "mix_correlation": 0.99705
+      }
+    ],
+    "originals_unchanged": true,
+    "full_decode": "passed"
+  },
+  "04-voucher-questions": {
+    "duration": 25.0,
+    "video": {
+      "path": "/workspace/qtaraz-media-lab/batch2/reels-01-04-v02/04-voucher-questions/output/video-v02.mp4",
+      "bytes": 6720369,
+      "sha256": "41fd8da66bd62235906a8e522e7b375a3d8ef34c0fac6e0b4d3a11ffbd3e53aa",
+      "width": 1080,
+      "height": 1920,
+      "fps": "30/1",
+      "codec": "h264",
+      "audio_codec": "aac",
+      "audio_sample_rate": "48000",
+      "audio_channels": 2,
+      "audio_duration": 25.0,
+      "mp4_atoms": [
+        "ftyp",
+        "moov",
+        "free",
+        "mdat"
+      ],
+      "video_stream_sha256": "SHA256=ae664980f0494b7bb1802c198d34efbdb7e0fbd218e8f4ddc1158f9cf0bd7272",
+      "video_identical_to_v01": true,
+      "loudness": {
+        "lufs": -16.08,
+        "true_peak_dbtp": -4.39,
+        "lra": 12.5
+      },
+      "volume": {
+        "mean_volume": -20.5,
+        "max_volume": -4.4
+      }
+    },
+    "voiceover": {
+      "path": "/workspace/qtaraz-media-lab/batch2/reels-01-04-v02/04-voucher-questions/output/voiceover-v02.wav",
+      "bytes": 2400044,
+      "sha256": "774177711aa73b2fca7663ecfb5195280ae6bce03091667dec556e0fe0b71014",
+      "duration": 25.0,
+      "channels": 1,
+      "sample_rate": 48000,
+      "bits": 16,
+      "frames": 1200000,
+      "clipped_samples": 0,
+      "loudness": {
+        "lufs": -16.0,
+        "true_peak_dbtp": -2.48,
+        "lra": 7.8
+      },
+      "volume": {
+        "mean_volume": -17.9,
+        "max_volume": -2.5
+      }
+    },
+    "original_ambient": {
+      "loudness": {
+        "lufs": -32.19,
+        "true_peak_dbtp": -16.19,
+        "lra": 1.6
+      },
+      "volume": {
+        "mean_volume": -34.8,
+        "max_volume": -16.2
+      }
+    },
+    "ambient_in_mix": {
+      "lufs": -29.0,
+      "true_peak_dbtp": -11.43,
+      "lra": 3.7
+    },
+    "cues": [
+      {
+        "index": 1,
+        "window": [
+          0.0,
+          3.0
+        ],
+        "detected_speech": [
+          0.05,
+          2.83
+        ],
+        "rate_percent": 0,
+        "rms_dbfs": -15.76,
+        "source_correlation": 0.96599,
+        "ending_correlation": 0.99963,
+        "mix_correlation": 0.98589
+      },
+      {
+        "index": 2,
+        "window": [
+          3.0,
+          9.0
+        ],
+        "detected_speech": [
+          3.11,
+          5.43
+        ],
+        "rate_percent": 0,
+        "rms_dbfs": -15.76,
+        "source_correlation": 0.95269,
+        "ending_correlation": 0.99775,
+        "mix_correlation": 0.98365
+      },
+      {
+        "index": 3,
+        "window": [
+          9.0,
+          15.0
+        ],
+        "detected_speech": [
+          9.1,
+          11.07
+        ],
+        "rate_percent": 0,
+        "rms_dbfs": -15.78,
+        "source_correlation": 0.96552,
+        "ending_correlation": 0.99866,
+        "mix_correlation": 0.98303
+      },
+      {
+        "index": 4,
+        "window": [
+          15.0,
+          21.0
+        ],
+        "detected_speech": [
+          15.1,
+          18.34
+        ],
+        "rate_percent": 0,
+        "rms_dbfs": -15.25,
+        "source_correlation": 0.95016,
+        "ending_correlation": 0.99669,
+        "mix_correlation": 0.98546
+      },
+      {
+        "index": 5,
+        "window": [
+          21.0,
+          25.0
+        ],
+        "detected_speech": [
+          21.06,
+          24.84
+        ],
+        "rate_percent": 30,
+        "rms_dbfs": -15.24,
+        "source_correlation": 0.95888,
+        "ending_correlation": 0.99724,
+        "mix_correlation": 0.98614
+      }
+    ],
+    "originals_unchanged": true,
+    "full_decode": "passed"
+  }
+}

@@ -1,0 +1,106 @@
+{
+  "concept": "03-mobile-retail-concept",
+  "voice": "fa-IR-DilaraNeural",
+  "duration": 20.0,
+  "edge_tts_version": "7.4.3",
+  "ffmpeg_version": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "subtitles": "subtitles-v01.srt",
+  "source_sha256": {
+    "README.md": "909213644ed7260002605dc3b9712d941dd2c7f650180c348765988256934e96",
+    "cover-v01.png": "8f9b27baa68aad5288b2376b35ac2053bb7bfeab1500166d63f9f9fea9d5e03f",
+    "metadata-v01.md": "7fd707b23716685efdfe8e76ed7ebc79d6509fb6b841044a6bfad821c7595621",
+    "subtitles-v01.srt": "60fbf84da6b7398123e225cbe5946dbc88736061235b7067674b6b69cf854c3c",
+    "video-v01.mp4": "916dae8bb60ee23639ff84cf03d11721c240c3b55ac2a26cc3f9e17a65be06af"
+  },
+  "cues": [
+    {
+      "index": 1,
+      "start": 0.0,
+      "end": 3.5,
+      "subtitle": "مدیریت فروشگاه می‌تونه ساده‌تر باشه؟",
+      "spoken_text": "مدیریت فروشگاه می‌تونه ساده‌تر باشه؟",
+      "rate_percent": 0,
+      "placed_start": 0.08,
+      "placed_end": 2.56,
+      "remaining_in_window": 0.94,
+      "leading_silence_removed": 0.16,
+      "trailing_silence_removed": 0.768,
+      "tts_file": "editable/tts/03-mobile-retail-concept/cue-01-+0-6f582f737038.mp3",
+      "attempts": [
+        {
+          "rate_percent": 0,
+          "trimmed_duration": 2.48
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "start": 10.0,
+      "end": 16.0,
+      "subtitle": "کالا، فروش و موجودی؛ اطلاعاتی که باید کنار هم دیده بشن.",
+      "spoken_text": "کالا، فروش و موجودی؛ اطلاعاتی که باید کنار هم دیده بشن.",
+      "rate_percent": 0,
+      "placed_start": 10.08,
+      "placed_end": 13.61,
+      "remaining_in_window": 2.39,
+      "leading_silence_removed": 0.17,
+      "trailing_silence_removed": 0.764,
+      "tts_file": "editable/tts/03-mobile-retail-concept/cue-02-+0-98b79362b005.mp3",
+      "attempts": [
+        {
+          "rate_percent": 0,
+          "trimmed_duration": 3.53
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "start": 16.0,
+      "end": 20.0,
+      "subtitle": "نمایش مفهومی\nکدوم بخش مدیریت فروشگاه برات سخت‌تره؟",
+      "spoken_text": "نمایش مفهومی؛ کدوم بخش مدیریت فروشگاه برات سخت‌تره؟",
+      "rate_percent": 0,
+      "placed_start": 16.08,
+      "placed_end": 19.75,
+      "remaining_in_window": 0.25,
+      "leading_silence_removed": 0.16,
+      "trailing_silence_removed": 0.778,
+      "tts_file": "editable/tts/03-mobile-retail-concept/cue-03-+0-6fadf5267538.mp3",
+      "attempts": [
+        {
+          "rate_percent": 0,
+          "trimmed_duration": 3.67
+        }
+      ]
+    }
+  ],
+  "loudness": {
+    "original_ambient": {
+      "lufs": -28.64,
+      "true_peak_dbtp": -8.86,
+      "lra": 14.9
+    },
+    "ambient_in_mix": {
+      "lufs": -29.01,
+      "true_peak_dbtp": -8.51,
+      "lra": 17.7
+    },
+    "voiceover_wav": {
+      "lufs": -16.0,
+      "true_peak_dbtp": -2.49,
+      "lra": 10.3
+    },
+    "voiceover_in_stereo_mix": {
+      "lufs": -15.83,
+      "true_peak_dbtp": -5.32,
+      "lra": 10.3
+    },
+    "final_mix": {
+      "lufs": -16.08,
+      "true_peak_dbtp": -3.53,
+      "lra": 19.0
+    },
+    "mix_voice_gain_db": 0.18
+  },
+  "generation_errors": []
+}

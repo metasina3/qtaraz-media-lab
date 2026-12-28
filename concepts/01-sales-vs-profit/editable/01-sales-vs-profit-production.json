@@ -1,0 +1,146 @@
+{
+  "concept": "01-sales-vs-profit",
+  "voice": "fa-IR-FaridNeural",
+  "duration": 24.0,
+  "edge_tts_version": "7.4.3",
+  "ffmpeg_version": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "subtitles": "subtitles-v01.srt",
+  "source_sha256": {
+    "README.md": "844f68a6c8e5b4f815caecc30234c630aa83771a6ac3844e87990aca7bb1efcf",
+    "cover-v01.png": "5e9d6afeb233f7710a9a8e3f6ed553a4019661164546dc3c7298e8d3f7760293",
+    "metadata-v01.md": "300aff374db676c43bb2ab77cef4880efbbddebdec57e1508ead24f9e8eeff2e",
+    "subtitles-v01.srt": "21afb8e47fcd55dd72ece82213ec8d5fb822ab2f9f17bfd2e5365131c2ce8550",
+    "video-v01.mp4": "8723a4dbd4b4e180bf09c69c5cf4737c855499662aed26eb86ab2a776885b896"
+  },
+  "cues": [
+    {
+      "index": 1,
+      "start": 0.0,
+      "end": 2.5,
+      "subtitle": "امروز خوب فروختی؛ چقدر سود کردی؟",
+      "spoken_text": "امروز خوب فروختی؛ چقدر سود کردی؟",
+      "rate_percent": 0,
+      "placed_start": 0.08,
+      "placed_end": 2.2,
+      "remaining_in_window": 0.3,
+      "leading_silence_removed": 0.13,
+      "trailing_silence_removed": 0.75,
+      "tts_file": "editable/tts/01-sales-vs-profit/cue-01-+0-0eab48aed399.mp3",
+      "attempts": [
+        {
+          "rate_percent": 0,
+          "trimmed_duration": 2.12
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "start": 2.5,
+      "end": 8.0,
+      "subtitle": "فروش بالا همیشه به معنی سود بیشتر نیست.",
+      "spoken_text": "فروش بالا همیشه به معنی سود بیشتر نیست.",
+      "rate_percent": 0,
+      "placed_start": 2.58,
+      "placed_end": 5.38,
+      "remaining_in_window": 2.62,
+      "leading_silence_removed": 0.16,
+      "trailing_silence_removed": 0.76,
+      "tts_file": "editable/tts/01-sales-vs-profit/cue-02-+0-d7b625b5885b.mp3",
+      "attempts": [
+        {
+          "rate_percent": 0,
+          "trimmed_duration": 2.8
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "start": 8.0,
+      "end": 17.0,
+      "subtitle": "قیمت خرید، هزینه‌ها و موجودی هم باید کنار فروش بررسی بشن.",
+      "spoken_text": "قیمت خرید، هزینه‌ها و موجودی هم باید کنار فروش بررسی بشن.",
+      "rate_percent": 0,
+      "placed_start": 8.08,
+      "placed_end": 12.21,
+      "remaining_in_window": 4.79,
+      "leading_silence_removed": 0.13,
+      "trailing_silence_removed": 0.756,
+      "tts_file": "editable/tts/01-sales-vs-profit/cue-03-+0-2b28352d8183.mp3",
+      "attempts": [
+        {
+          "rate_percent": 0,
+          "trimmed_duration": 4.13
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "start": 17.0,
+      "end": 21.0,
+      "subtitle": "تو فروشگاهت سود واقعی رو چطور حساب می‌کنی؟",
+      "spoken_text": "تو فروشگاهت سود واقعی رو چطور حساب می‌کنی؟",
+      "rate_percent": 0,
+      "placed_start": 17.08,
+      "placed_end": 19.88,
+      "remaining_in_window": 1.12,
+      "leading_silence_removed": 0.15,
+      "trailing_silence_removed": 0.746,
+      "tts_file": "editable/tts/01-sales-vs-profit/cue-04-+0-dbd8982d4da0.mp3",
+      "attempts": [
+        {
+          "rate_percent": 0,
+          "trimmed_duration": 2.8
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "start": 21.0,
+      "end": 24.0,
+      "subtitle": "سود واقعی رو می‌دونی؟",
+      "spoken_text": "سود واقعی رو می‌دونی؟",
+      "rate_percent": 0,
+      "placed_start": 21.08,
+      "placed_end": 22.48,
+      "remaining_in_window": 1.52,
+      "leading_silence_removed": 0.18,
+      "trailing_silence_removed": 0.724,
+      "tts_file": "editable/tts/01-sales-vs-profit/cue-05-+0-f6fa2c22559a.mp3",
+      "attempts": [
+        {
+          "rate_percent": 0,
+          "trimmed_duration": 1.4
+        }
+      ]
+    }
+  ],
+  "loudness": {
+    "original_ambient": {
+      "lufs": -30.22,
+      "true_peak_dbtp": -17.58,
+      "lra": 1.6
+    },
+    "ambient_in_mix": {
+      "lufs": -29.0,
+      "true_peak_dbtp": -16.48,
+      "lra": 1.6
+    },
+    "voiceover_wav": {
+      "lufs": -16.03,
+      "true_peak_dbtp": -2.09,
+      "lra": 5.7
+    },
+    "voiceover_in_stereo_mix": {
+      "lufs": -15.25,
+      "true_peak_dbtp": -4.35,
+      "lra": 5.8
+    },
+    "final_mix": {
+      "lufs": -16.01,
+      "true_peak_dbtp": -4.05,
+      "lra": 12.5
+    },
+    "mix_voice_gain_db": 0.75
+  },
+  "generation_errors": []
+}

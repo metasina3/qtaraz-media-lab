@@ -1,0 +1,170 @@
+{
+  "concept": "04-voucher-questions",
+  "voice": "fa-IR-DilaraNeural",
+  "duration": 25.0,
+  "edge_tts_version": "7.4.3",
+  "ffmpeg_version": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "subtitles": "subtitles-v01.srt",
+  "source_sha256": {
+    "README.md": "2788c087360bae4537328984461d707ff48ffcd648fa7ebd710259ef3e597408",
+    "cover-v01.png": "bc0a031b9b92f7e422b54eaa33965f490949fe44970d1b6454fb45af40a2faea",
+    "metadata-v01.md": "39918ef02eb677aa30ad79e33e8f30785cd4d36c68149bf4a849c1bc66169a30",
+    "subtitles-v01.srt": "84e1c952876e66423b91fd742d71dc87060ba0e190074dc2d6044b64127cbdb3",
+    "video-v01.mp4": "a35d4a032c26b9946a7d078c13af2c0cbff9b35a7fb6f61d9362b8a858c207c8"
+  },
+  "cues": [
+    {
+      "index": 1,
+      "start": 0.0,
+      "end": 3.0,
+      "subtitle": "فروشگاه‌داری و درباره کالابرگ سؤال داری؟",
+      "spoken_text": "فروشگاه‌داری و درباره کالابرگ سؤال داری؟",
+      "rate_percent": 0,
+      "placed_start": 0.03,
+      "placed_end": 2.88,
+      "remaining_in_window": 0.12,
+      "leading_silence_removed": 0.17,
+      "trailing_silence_removed": 0.772,
+      "tts_file": "editable/tts/04-voucher-questions/cue-01-+0-007a58173f5a.mp3",
+      "attempts": [
+        {
+          "rate_percent": 0,
+          "trimmed_duration": 2.85
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "start": 3.0,
+      "end": 9.0,
+      "subtitle": "سؤال ۱\nشرایط پذیرندگی چیه؟",
+      "spoken_text": "سؤال اول؛ شرایط پذیرندگی چیه؟",
+      "rate_percent": 0,
+      "placed_start": 3.08,
+      "placed_end": 5.48,
+      "remaining_in_window": 3.52,
+      "leading_silence_removed": 0.16,
+      "trailing_silence_removed": 0.776,
+      "tts_file": "editable/tts/04-voucher-questions/cue-02-+0-8ce051f4afcb.mp3",
+      "attempts": [
+        {
+          "rate_percent": 0,
+          "trimmed_duration": 2.4
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "start": 9.0,
+      "end": 15.0,
+      "subtitle": "سؤال ۲\nچه تجهیزاتی لازمه؟",
+      "spoken_text": "سؤال دوم؛ چه تجهیزاتی لازمه؟",
+      "rate_percent": 0,
+      "placed_start": 9.08,
+      "placed_end": 11.12,
+      "remaining_in_window": 3.88,
+      "leading_silence_removed": 0.16,
+      "trailing_silence_removed": 0.776,
+      "tts_file": "editable/tts/04-voucher-questions/cue-03-+0-ed6336f1151a.mp3",
+      "attempts": [
+        {
+          "rate_percent": 0,
+          "trimmed_duration": 2.04
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "start": 15.0,
+      "end": 21.0,
+      "subtitle": "سؤال ۳\nثبت و پیگیری تراکنش چطور انجام می‌شه؟",
+      "spoken_text": "سؤال سوم؛ ثبت و پیگیری تراکنش چطور انجام می‌شه؟",
+      "rate_percent": 0,
+      "placed_start": 15.08,
+      "placed_end": 18.38,
+      "remaining_in_window": 2.62,
+      "leading_silence_removed": 0.16,
+      "trailing_silence_removed": 0.764,
+      "tts_file": "editable/tts/04-voucher-questions/cue-04-+0-36065dd25a73.mp3",
+      "attempts": [
+        {
+          "rate_percent": 0,
+          "trimmed_duration": 3.3
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "start": 21.0,
+      "end": 25.0,
+      "subtitle": "قبل از اقدام، ضوابط روز و منابع رسمی رو بررسی کن.\nکدوم سؤال رو بیشتر داری؟",
+      "spoken_text": "قبل از اقدام، ضوابط روز و منابع رسمی رو بررسی کن؛ کدوم سؤال رو بیشتر داری؟",
+      "rate_percent": 30,
+      "placed_start": 21.03,
+      "placed_end": 24.89,
+      "remaining_in_window": 0.11,
+      "leading_silence_removed": 0.13,
+      "trailing_silence_removed": 0.57,
+      "tts_file": "editable/tts/04-voucher-questions/cue-05-+30-533d7ba48ac7.mp3",
+      "attempts": [
+        {
+          "rate_percent": 0,
+          "trimmed_duration": 4.99
+        },
+        {
+          "rate_percent": 5,
+          "trimmed_duration": 4.76
+        },
+        {
+          "rate_percent": 10,
+          "trimmed_duration": 4.55
+        },
+        {
+          "rate_percent": 15,
+          "trimmed_duration": 4.36
+        },
+        {
+          "rate_percent": 20,
+          "trimmed_duration": 4.18
+        },
+        {
+          "rate_percent": 25,
+          "trimmed_duration": 4.02
+        },
+        {
+          "rate_percent": 30,
+          "trimmed_duration": 3.86
+        }
+      ]
+    }
+  ],
+  "loudness": {
+    "original_ambient": {
+      "lufs": -32.19,
+      "true_peak_dbtp": -16.19,
+      "lra": 1.6
+    },
+    "ambient_in_mix": {
+      "lufs": -29.0,
+      "true_peak_dbtp": -11.43,
+      "lra": 3.7
+    },
+    "voiceover_wav": {
+      "lufs": -16.0,
+      "true_peak_dbtp": -2.48,
+      "lra": 7.8
+    },
+    "voiceover_in_stereo_mix": {
+      "lufs": -15.9,
+      "true_peak_dbtp": -5.39,
+      "lra": 7.8
+    },
+    "final_mix": {
+      "lufs": -16.08,
+      "true_peak_dbtp": -4.39,
+      "lra": 12.5
+    },
+    "mix_voice_gain_db": 0.1
+  },
+  "generation_errors": []
+}

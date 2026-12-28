@@ -1,0 +1,154 @@
+{
+  "concept": "02-inventory-mismatch",
+  "voice": "fa-IR-FaridNeural",
+  "duration": 22.0,
+  "edge_tts_version": "7.4.3",
+  "ffmpeg_version": "ffmpeg version 7.1.6-0+deb13u1 Copyright (c) 2000-2026 the FFmpeg developers",
+  "subtitles": "subtitles-v01.srt",
+  "source_sha256": {
+    "README.md": "1974e7612c868d8b3738fe49035fac2b69df98b5eed42876c78fd6131327a1d2",
+    "cover-v01.png": "13152227f36996291f1e87f44583950025f14be793fddce1227798c54fccbcce",
+    "metadata-v01.md": "df2d0cb202f3ff6cc347970c063ca4687803b9ad6bc2a93db5be3737d82a8795",
+    "subtitles-v01.srt": "bfe5f71ebcb1c30eda422908a29f7b4d98d25b365149e040cd302d6a64672086",
+    "video-v01.mp4": "46f5166e13bd32756178f40b4bc8559142a73d048023b51bd5080b774f23268f"
+  },
+  "cues": [
+    {
+      "index": 1,
+      "start": 0.0,
+      "end": 2.5,
+      "subtitle": "موجودی درست حساب شده؟",
+      "spoken_text": "موجودی درست حساب شده؟",
+      "rate_percent": 0,
+      "placed_start": 0.08,
+      "placed_end": 1.77,
+      "remaining_in_window": 0.73,
+      "leading_silence_removed": 0.15,
+      "trailing_silence_removed": 0.752,
+      "tts_file": "editable/tts/02-inventory-mismatch/cue-01-+0-a0d5128a2160.mp3",
+      "attempts": [
+        {
+          "rate_percent": 0,
+          "trimmed_duration": 1.69
+        }
+      ]
+    },
+    {
+      "index": 2,
+      "start": 2.5,
+      "end": 9.0,
+      "subtitle": "گاهی موجودی ثبت‌شده با چیزی که واقعاً روی قفسه هست فرق داره.",
+      "spoken_text": "گاهی موجودی ثبت‌شده با چیزی که واقعاً روی قفسه هست فرق داره.",
+      "rate_percent": 0,
+      "placed_start": 2.58,
+      "placed_end": 6.63,
+      "remaining_in_window": 2.37,
+      "leading_silence_removed": 0.17,
+      "trailing_silence_removed": 0.748,
+      "tts_file": "editable/tts/02-inventory-mismatch/cue-02-+0-57188735de6f.mp3",
+      "attempts": [
+        {
+          "rate_percent": 0,
+          "trimmed_duration": 4.05
+        }
+      ]
+    },
+    {
+      "index": 3,
+      "start": 9.0,
+      "end": 16.0,
+      "subtitle": "شمارش منظم و ثبت دقیق، جلوی خیلی از اختلاف‌ها رو می‌گیره.",
+      "spoken_text": "شمارش منظم و ثبت دقیق، جلوی خیلی از اختلاف‌ها رو می‌گیره.",
+      "rate_percent": 0,
+      "placed_start": 9.08,
+      "placed_end": 13.14,
+      "remaining_in_window": 2.86,
+      "leading_silence_removed": 0.15,
+      "trailing_silence_removed": 0.734,
+      "tts_file": "editable/tts/02-inventory-mismatch/cue-03-+0-4aa839cdcb72.mp3",
+      "attempts": [
+        {
+          "rate_percent": 0,
+          "trimmed_duration": 4.06
+        }
+      ]
+    },
+    {
+      "index": 4,
+      "start": 16.0,
+      "end": 19.0,
+      "subtitle": "شما انبارگردانی رو دستی انجام می‌دید یا دیجیتال؟",
+      "spoken_text": "شما انبارگردانی رو دستی انجام می‌دید یا دیجیتال؟",
+      "rate_percent": 10,
+      "placed_start": 16.03,
+      "placed_end": 18.88,
+      "remaining_in_window": 0.12,
+      "leading_silence_removed": 0.14,
+      "trailing_silence_removed": 0.682,
+      "tts_file": "editable/tts/02-inventory-mismatch/cue-04-+10-5b04856aaf22.mp3",
+      "attempts": [
+        {
+          "rate_percent": 0,
+          "trimmed_duration": 3.13
+        },
+        {
+          "rate_percent": 5,
+          "trimmed_duration": 2.99
+        },
+        {
+          "rate_percent": 10,
+          "trimmed_duration": 2.85
+        }
+      ]
+    },
+    {
+      "index": 5,
+      "start": 19.0,
+      "end": 22.0,
+      "subtitle": "دستی یا دیجیتال؟",
+      "spoken_text": "دستی یا دیجیتال؟",
+      "rate_percent": 0,
+      "placed_start": 19.08,
+      "placed_end": 20.29,
+      "remaining_in_window": 1.71,
+      "leading_silence_removed": 0.14,
+      "trailing_silence_removed": 0.738,
+      "tts_file": "editable/tts/02-inventory-mismatch/cue-05-+0-f5aef3fbcc77.mp3",
+      "attempts": [
+        {
+          "rate_percent": 0,
+          "trimmed_duration": 1.21
+        }
+      ]
+    }
+  ],
+  "loudness": {
+    "original_ambient": {
+      "lufs": -29.12,
+      "true_peak_dbtp": -11.59,
+      "lra": 3.1
+    },
+    "ambient_in_mix": {
+      "lufs": -28.99,
+      "true_peak_dbtp": -11.83,
+      "lra": 2.4
+    },
+    "voiceover_wav": {
+      "lufs": -16.0,
+      "true_peak_dbtp": -2.38,
+      "lra": 4.5
+    },
+    "voiceover_in_stereo_mix": {
+      "lufs": -15.83,
+      "true_peak_dbtp": -5.22,
+      "lra": 4.6
+    },
+    "final_mix": {
+      "lufs": -16.11,
+      "true_peak_dbtp": -4.35,
+      "lra": 6.5
+    },
+    "mix_voice_gain_db": 0.17
+  },
+  "generation_errors": []
+}
