@@ -1,0 +1,2 @@
+# Small self-contained review export only.
+video-v01.mp4 -filter -diff -merge -text
