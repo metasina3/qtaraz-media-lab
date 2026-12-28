@@ -1,3 +1,7 @@
-# Outputs
+# فروشگاه در یک قاب | Astra v1
 
-Render pending. Store the reviewed MP4, cover, SRT and metadata here using versioned filenames. Do not add unverified assets or mark an absent file as rendered.
+[ویدیو](video-v01.mp4) · [کاور](cover-v01.png) · [زیرنویس](subtitles-v01.srt)
+
+[سناریو و تغییرات](script-v01.md) · [استوری‌بورد](storyboard-v01.md) · [کپشن](caption-v01.md) · [پرامپت‌ها](prompts-v01.md) · [مستندات فنی](metadata-v01.md) · [گزارش بازبینی](qc-v01.md)
+
+نسخهٔ بازبینی 20 ثانیه است. این خروجی فشرده با حجم 3.80 مگابایت مستقیماً در Git نگهداری می‌شود. قاعدهٔ LFS برای سایر نسخه‌ها تغییر نکرده است.
