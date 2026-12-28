@@ -68,7 +68,7 @@ EVENTS = [
 for t in (10.75, 11.75, 12.75):
     EVENTS += [(t - 0.10, "wood", 0.70, 0.0), (t - 0.08, "click", 0.35, 0.0)]
 TOP = ("tin", "glass", "card", "card", "tin", "glass")
-SALE = ("brass", "wood", "paper", "paper", "paper", "glass")
+SALE = ("brass", "paper", "paper", "wood", "paper", "glass")
 STOCK = ("card", "card", "cloth", "card", "wood", "glass")
 for i in range(6):
     pan = -0.35 + 0.14 * i

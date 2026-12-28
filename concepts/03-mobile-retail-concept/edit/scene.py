@@ -924,6 +924,8 @@ class Item:
         p = CENTRE + Vector((rad * math.cos(math.radians(a)), rad * math.sin(math.radians(a)), z)) - q @ Vector((0, 0, self.h * s / 2))
         if w > 0:
             p = p.lerp(goal + Vector((0, 0, 0.12 * (1 - seg(t, self.land - 0.2, self.land, "in")))), seg(t, self.land - 0.65, self.land - 0.08))
+        if self.obj.name in DETOUR:
+            p = p + Vector(DETOUR[self.obj.name]) * (seg(t, 9.25, 10.1) * (1 - seg(t, self.land - 0.95, self.land - 0.12)))
         u = seg(t, self.launch, self.launch + self.flight)
         if u < 1:
             p0 = self.home
@@ -949,6 +951,14 @@ WAIT = {
     "carton": (-2.3, 0.6, 1.35), "tea_glass": (-2.15, 1.7, 4.7), "barcode": (-2.25, -1.25, 1.15), "receipt1": (2.35, -2.9, 4.9),
     "receipt2": (-2.2, 1.9, 1.9), "receipt3": (-2.5, -0.7, 5.0), "shelfgoods": (-2.3, 0.9, 5.45), "shelfsale": (2.35, -0.5, 0.7),
     "shelfstock": (2.45, -1.2, 5.25)}
+
+# Offsets that keep pieces from passing through each other while they dock
+DETOUR = {
+    "jar_pickle": (-0.47, -0.88, 0.66), "oil_tin": (0.35, 0.26, 0.94), "rice_sack": (0.33, -0.72, 0.06), "egg_trays": (0.04, 0.12, -0.26),
+    "sugar_cone": (0.1, -0.41, 0.37), "bottle_crate": (-0.12, -0.68, 0.54), "carton_small": (-0.62, -1.47, -0.68), "receipt1": (0.23, -0.74, 0.18),
+    "tea_glass": (-0.18, -0.17, -0.86), "pomegranates": (-0.36, 0.48, 0.62), "shelfstock": (0.05, -0.11, 0.05), "bottle": (0.08, -0.02, 0.08),
+    "tin_red": (-0.03, 0.1, -0.2), "balance": (-0.38, 0.3, 0.05), "barcode": (-0.2, -0.05, -0.13),
+    "receipt2": (0.2, 0.05, 0.05)}
 
 
 def build_items():
@@ -985,8 +995,8 @@ def build_items():
         (receipt(3), (-0.52, 0.72, G), 0.32, 0.21, 1.3, 0.66, -0.06, (222, 2.35, 1.8, 0), True),
         (tea_glass(), (0.98, 0.36, G + 0.535), -1.06, 0.42, 2.3, 0.58, 0.0, (187, 2.45, 0, 15), False),
     ]
-    for i, (made, home, x, o, s, la, rz, ring, face) in enumerate(middle):
-        add(made, home, 0, ring, (x, rows["sale"], o), s, la, 12.1 + 0.13 * i, rz, face=face, s0=1.0 if i in (0, 5) else 0.55)
+    for i, (made, home, x, o, s, la, rz, ring, face) in enumerate(middle):  # the receipts at the back land first
+        add(made, home, 0, ring, (x, rows["sale"], o), s, la, 12.1 + 0.13 * (0, 3, 4, 1, 2, 5)[i], rz, face=face, s0=1.0 if i in (0, 5) else 0.55)
     stock = [
         (carton(), (-0.95, 0.68, G), (-0.84, rows["stock"], 0.30), 1.7, 0.60, 0.0, (207, 2.45, 0, 15)),
         (carton(0.36, 0.28, 0.24, "carton_small"), (-0.95, 0.68, G + 0.28), (-0.86, rows["stock"] + 0.28 * 1.7, 0.30), 1.6, 0.50, 0.10, (232, 2.45, 0, 15)),
