@@ -1,0 +1,15 @@
+{
+  "name": "qtaraz-08-connected-retail-motion",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Editable Three.js 3D isometric motion-graphics source for QTaraz Concept 08",
+  "scripts": {
+    "preview": "node render_frames.mjs --preview",
+    "render": "node render_frames.mjs --full"
+  },
+  "dependencies": {
+    "playwright-core": "^1.50.0",
+    "three": "^0.174.0"
+  }
+}

@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+<title>QTaraz Concept 08 — 3D Isometric Connected Retail Motion</title>
+<style>
+  @font-face {
+    font-family: 'Vazirmatn';
+    src: url('/fonts/Vazirmatn-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'Vazirmatn';
+    src: url('/fonts/Vazirmatn-Medium.ttf') format('truetype');
+    font-weight: 500;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'Vazirmatn';
+    src: url('/fonts/Vazirmatn-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'Vazirmatn';
+    src: url('/fonts/Vazirmatn-ExtraBold.ttf') format('truetype');
+    font-weight: 800;
+    font-style: normal;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: #0A1428;
+    font-family: 'Vazirmatn', sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #stage {
+    position: relative;
+    width: 1080px;
+    height: 1920px;
+    background:
+      radial-gradient(ellipse 880px 880px at 50% 54%, rgba(37, 99, 235, 0.17) 0%, rgba(15, 30, 58, 0.0) 68%),
+      linear-gradient(180deg, #081122 0%, #0F1E3A 50%, #0A152C 100%);
+  }
+
+  #webgl-canvas {
+    position: absolute;
+    inset: 0;
+    width: 1080px;
+    height: 1920px;
+    display: block;
+  }
+
+  /* Safe-margin overlay container (x: 110..970, y: 260..1520) */
+  #ui-layer {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+
+  /* Top Conceptual Visualization Pill */
+  #concept-badge {
+    position: absolute;
+    top: 268px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-10px);
+    opacity: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 26px;
+    border-radius: 999px;
+    background: rgba(15, 30, 58, 0.85);
+    border: 1.5px solid rgba(96, 165, 250, 0.50);
+    backdrop-filter: blur(10px);
+    color: #E2EEFF;
+    font-size: 25px;
+    font-weight: 600;
+    box-shadow: 0 10px 28px rgba(4, 10, 24, 0.40);
+    white-space: nowrap;
+  }
+  #concept-badge .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #3B82F6;
+    box-shadow: 0 0 12px #3B82F6;
+  }
+
+  /* Hook Headline (0-3s) — sits cleanly in dark studio sky above the 3D shop */
+  #hook-box {
+    position: absolute;
+    top: 282px;
+    left: 110px;
+    right: 110px;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  #hook-box .accent-line {
+    width: 76px;
+    height: 5px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #2563EB, #60A5FA);
+    margin: 0 auto 22px auto;
+  }
+  #hook-box h1 {
+    color: #FFFFFF;
+    font-size: 54px;
+    font-weight: 800;
+    line-height: 1.42;
+    text-shadow: 0 8px 28px rgba(4, 10, 24, 0.65);
+  }
+
+  /* Act 3 Section Header */
+  #coord-header {
+    position: absolute;
+    top: 344px;
+    left: 110px;
+    right: 110px;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  #coord-header h2 {
+    color: #F8FAFC;
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1.38;
+    text-shadow: 0 6px 24px rgba(5, 11, 25, 0.6);
+  }
+
+  /* 3D-Anchored Module Labels (9-16s) */
+  .module-pill {
+    position: absolute;
+    transform: translate(-50%, -50%) scale(0.9);
+    opacity: 0;
+    padding: 10px 26px;
+    border-radius: 15px;
+    background: rgba(255, 255, 255, 0.96);
+    border: 2px solid rgba(37, 99, 235, 0.30);
+    color: #0F1E3A;
+    font-size: 32px;
+    font-weight: 800;
+    box-shadow: 0 12px 30px rgba(5, 12, 28, 0.45);
+    white-space: nowrap;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .module-pill .pill-dot {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: #2563EB;
+    flex-shrink: 0;
+  }
+  .module-pill.active {
+    background: #2563EB;
+    color: #FFFFFF;
+    border-color: #93C5FD;
+    box-shadow: 0 16px 38px rgba(37, 99, 235, 0.60);
+  }
+  .module-pill.active .pill-dot {
+    background: #FFFFFF;
+  }
+
+  /* Closing CTA Card (18-24s) — sits cleanly in dark studio sky above unified shop */
+  #cta-card {
+    position: absolute;
+    top: 344px;
+    left: 118px;
+    right: 118px;
+    padding: 28px 36px;
+    border-radius: 24px;
+    background: rgba(15, 30, 58, 0.88);
+    border: 1.5px solid rgba(96, 165, 250, 0.46);
+    backdrop-filter: blur(12px);
+    text-align: center;
+    opacity: 0;
+    transform: translateY(18px);
+    box-shadow: 0 22px 54px rgba(4, 10, 24, 0.55);
+  }
+  #cta-card .cta-kicker {
+    display: inline-block;
+    color: #93C5FD;
+    font-size: 24px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  #cta-card .cta-title {
+    color: #FFFFFF;
+    font-size: 46px;
+    font-weight: 800;
+    line-height: 1.38;
+  }
+
+  /* Cover-only title mode */
+  #cover-overlay {
+    position: absolute;
+    inset: 0;
+    display: none;
+  }
+  #cover-overlay.visible {
+    display: block;
+  }
+  #cover-top {
+    position: absolute;
+    top: 268px;
+    left: 110px;
+    right: 110px;
+    text-align: center;
+  }
+  #cover-top .cover-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 9px 26px;
+    border-radius: 999px;
+    background: rgba(37, 99, 235, 0.24);
+    border: 1.5px solid rgba(96, 165, 250, 0.58);
+    color: #DBEAFE;
+    font-size: 25px;
+    font-weight: 600;
+    margin-bottom: 22px;
+  }
+  #cover-top h1 {
+    color: #FFFFFF;
+    font-size: 58px;
+    font-weight: 800;
+    line-height: 1.34;
+    text-shadow: 0 10px 30px rgba(4, 10, 24, 0.65);
+    margin-bottom: 12px;
+  }
+  #cover-top p {
+    color: #CBD5E1;
+    font-size: 31px;
+    font-weight: 500;
+  }
+  #cover-bottom {
+    position: absolute;
+    top: 1418px;
+    left: 110px;
+    right: 110px;
+    display: flex;
+    justify-content: center;
+    gap: 16px;
+  }
+  #cover-bottom span {
+    padding: 11px 26px;
+    border-radius: 14px;
+    background: rgba(255, 255, 255, 0.96);
+    color: #0F1E3A;
+    font-size: 29px;
+    font-weight: 800;
+    box-shadow: 0 12px 28px rgba(4, 10, 24, 0.42);
+  }
+
+  /* Synced Persian Subtitles inside Reels safe margin (y: 1395..1510) */
+  #subtitle-wrap {
+    position: absolute;
+    top: 1404px;
+    left: 110px;
+    right: 110px;
+    display: flex;
+    justify-content: center;
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  #subtitle-text {
+    display: inline-block;
+    max-width: 860px;
+    padding: 15px 30px;
+    border-radius: 18px;
+    background: rgba(9, 19, 38, 0.88);
+    border: 1.5px solid rgba(96, 165, 250, 0.25);
+    color: #FFFFFF;
+    font-size: 35px;
+    font-weight: 700;
+    line-height: 1.46;
+    text-align: center;
+    box-shadow: 0 14px 32px rgba(3, 8, 20, 0.50);
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="webgl-canvas" width="1080" height="1920"></canvas>
+  <div id="ui-layer">
+    <div id="concept-badge"><span class="dot"></span><span>نمایش مفهومی</span></div>
+
+    <div id="hook-box">
+      <div class="accent-line"></div>
+      <h1>همه بخش‌های فروشگاهت<br/>تصویر یکسانی دارن؟</h1>
+    </div>
+
+    <div id="coord-header">
+      <h2>یک فروشگاه؛ یک تصویر از جریان کار</h2>
+    </div>
+
+    <div id="pill-goods" class="module-pill"><span class="pill-dot"></span><span>کالا</span></div>
+    <div id="pill-stock" class="module-pill"><span class="pill-dot"></span><span>موجودی</span></div>
+    <div id="pill-sales" class="module-pill"><span class="pill-dot"></span><span>فروش</span></div>
+    <div id="pill-report" class="module-pill"><span class="pill-dot"></span><span>گزارش</span></div>
+
+    <div id="cta-card">
+      <div class="cta-kicker">یک فروشگاه؛ یک تصویر هماهنگ</div>
+      <div class="cta-title">اولویت مدیریت فروشگاهت چیه؟</div>
+    </div>
+
+    <div id="subtitle-wrap">
+      <div id="subtitle-text"></div>
+    </div>
+
+    <div id="cover-overlay">
+      <div id="cover-top">
+        <div class="cover-badge">نمایش مفهومی</div>
+        <h1>مدیریت یکپارچه فروشگاه</h1>
+        <p>یک فروشگاه؛ یک تصویر از جریان کار</p>
+      </div>
+      <div id="cover-bottom">
+        <span>کالا</span>
+        <span>موجودی</span>
+        <span>فروش</span>
+        <span>گزارش</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script type="module">
+import * as THREE from '/three/three.module.js';
+
+const SUBTITLES = [
+  { start: 2.600, end: 4.781, text: 'کالا، موجودی، فروش و گزارش؛' },
+  { start: 4.781, end: 7.557, text: 'هر کدوم بخشی از مدیریت روزانه فروشگاهه.' },
+  { start: 10.200, end: 12.730, text: 'وقتی اطلاعات منظم و هماهنگ باشه،' },
+  { start: 12.730, end: 15.261, text: 'دید بهتری از کسب‌وکار پیدا می‌کنیم.' },
+  { start: 18.200, end: 19.965, text: 'اولویت شما کدوم بخشه؟' },
+];
+
+const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const smoothstep = (e0, e1, x) => {
+  const t = clamp((x - e0) / (e1 - e0), 0, 1);
+  return t * t * (3 - 2 * t);
+};
+const easeOutCubic = t => 1 - Math.pow(1 - clamp(t, 0, 1), 3);
+const easeInOutCubic = t => {
+  const u = clamp(t, 0, 1);
+  return u < 0.5 ? 4 * u * u * u : 1 - Math.pow(-2 * u + 2, 3) / 2;
+};
+const easeOutBack = t => {
+  const u = clamp(t, 0, 1);
+  const c1 = 1.35;
+  const c3 = c1 + 1;
+  return 1 + c3 * Math.pow(u - 1, 3) + c1 * Math.pow(u - 1, 2);
+};
+
+const canvas = document.getElementById('webgl-canvas');
+const renderer = new THREE.WebGLRenderer({
+  canvas,
+  antialias: true,
+  alpha: true,
+  preserveDrawingBuffer: true,
+});
+renderer.setSize(1080, 1920, false);
+renderer.setPixelRatio(1);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.14;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(26, 1080 / 1920, 0.1, 140);
+
+// --- Studio Lighting ---
+const hemiLight = new THREE.HemisphereLight(0xF8FAFC, 0x162A4C, 0.90);
+scene.add(hemiLight);
+
+const keyLight = new THREE.DirectionalLight(0xFFFDF8, 1.95);
+keyLight.position.set(11, 19, 13);
+keyLight.castShadow = true;
+keyLight.shadow.mapSize.width = 2048;
+keyLight.shadow.mapSize.height = 2048;
+keyLight.shadow.camera.near = 2;
+keyLight.shadow.camera.far = 48;
+const d = 11.5;
+keyLight.shadow.camera.left = -d;
+keyLight.shadow.camera.right = d;
+keyLight.shadow.camera.top = d;
+keyLight.shadow.camera.bottom = -d;
+keyLight.shadow.bias = -0.0005;
+keyLight.shadow.normalBias = 0.025;
+scene.add(keyLight);
+
+const fillLight = new THREE.DirectionalLight(0x93C5FD, 0.74);
+fillLight.position.set(-14, 10, 8);
+scene.add(fillLight);
+
+const rimLight = new THREE.DirectionalLight(0x3B82F6, 0.88);
+rimLight.position.set(-8, 12, -14);
+scene.add(rimLight);
+
+// --- Editorial PBR Materials ---
+const MAT = {
+  plinthTop: new THREE.MeshStandardMaterial({ color: 0xF4F7FB, roughness: 0.42, metalness: 0.04 }),
+  plinthBase: new THREE.MeshStandardMaterial({ color: 0x14274A, roughness: 0.48, metalness: 0.18 }),
+  navyDark: new THREE.MeshStandardMaterial({ color: 0x0F1E3A, roughness: 0.42, metalness: 0.22 }),
+  navyMid: new THREE.MeshStandardMaterial({ color: 0x1E3A6E, roughness: 0.45, metalness: 0.15 }),
+  whiteWall: new THREE.MeshStandardMaterial({ color: 0xFFFFFF, roughness: 0.36, metalness: 0.02 }),
+  offWhite: new THREE.MeshStandardMaterial({ color: 0xE8EFF7, roughness: 0.44, metalness: 0.04 }),
+  slate: new THREE.MeshStandardMaterial({ color: 0x64748B, roughness: 0.45, metalness: 0.12 }),
+  slateLight: new THREE.MeshStandardMaterial({ color: 0xCBD5E1, roughness: 0.40, metalness: 0.08 }),
+  blueAccent: new THREE.MeshStandardMaterial({ color: 0x2563EB, roughness: 0.30, metalness: 0.15 }),
+  blueSoft: new THREE.MeshStandardMaterial({ color: 0x60A5FA, roughness: 0.34, metalness: 0.10 }),
+  blueGlow: new THREE.MeshStandardMaterial({
+    color: 0x3B82F6,
+    emissive: 0x2563EB,
+    emissiveIntensity: 0.9,
+    roughness: 0.2,
+    metalness: 0.1,
+  }),
+  woodWarm: new THREE.MeshStandardMaterial({ color: 0xD6C3A5, roughness: 0.62, metalness: 0.02 }),
+  cardboard: new THREE.MeshStandardMaterial({ color: 0xCBB494, roughness: 0.72, metalness: 0.01 }),
+  cardboardDark: new THREE.MeshStandardMaterial({ color: 0xB59B78, roughness: 0.74, metalness: 0.01 }),
+  tape: new THREE.MeshStandardMaterial({ color: 0xE7DCC8, roughness: 0.55, metalness: 0.02 }),
+  screenBlank: new THREE.MeshStandardMaterial({ color: 0x0B1528, roughness: 0.18, metalness: 0.35 }),
+  glass: new THREE.MeshPhysicalMaterial({
+    color: 0xDBEAFE,
+    transparent: true,
+    opacity: 0.38,
+    roughness: 0.12,
+    metalness: 0.05,
+  }),
+  floorShadow: new THREE.ShadowMaterial({ opacity: 0.28 }),
+};
+
+function addBox(parent, w, h, d, mat, x = 0, y = 0, z = 0, cast = true, recv = true) {
+  const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+  mesh.position.set(x, y, z);
+  mesh.castShadow = cast;
+  mesh.receiveShadow = recv;
+  parent.add(mesh);
+  return mesh;
+}
+
+function addCyl(parent, rt, rb, h, seg, mat, x = 0, y = 0, z = 0) {
+  const mesh = new THREE.Mesh(new THREE.CylinderGeometry(rt, rb, h, seg), mat);
+  mesh.position.set(x, y, z);
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+  parent.add(mesh);
+  return mesh;
+}
+
+const worldRoot = new THREE.Group();
+scene.add(worldRoot);
+
+const shadowFloor = new THREE.Mesh(new THREE.PlaneGeometry(40, 40), MAT.floorShadow);
+shadowFloor.rotation.x = -Math.PI / 2;
+shadowFloor.position.y = -0.35;
+shadowFloor.receiveShadow = true;
+worldRoot.add(shadowFloor);
+
+const gridGroup = new THREE.Group();
+gridGroup.position.y = -0.34;
+const gridHelper = new THREE.GridHelper(24, 28, 0x2563EB, 0x1A325C);
+gridHelper.material.transparent = true;
+gridHelper.material.opacity = 0.22;
+gridGroup.add(gridHelper);
+worldRoot.add(gridGroup);
+
+function createPedestal(size = 2.20) {
+  const g = new THREE.Group();
+  addBox(g, size, 0.22, size, MAT.plinthBase, 0, -0.11, 0);
+  const trimMat = MAT.blueAccent.clone();
+  addBox(g, size + 0.03, 0.035, size + 0.03, trimMat, 0, 0.015, 0, false, false);
+  addBox(g, size - 0.04, 0.12, size - 0.04, MAT.plinthTop, 0, 0.09, 0);
+  g.userData.trimMat = trimMat;
+  return g;
+}
+
+// MODULE 1: SHELF (کالا)
+const modGoods = new THREE.Group();
+const pedGoods = createPedestal(2.20);
+modGoods.add(pedGoods);
+
+const shelfUnit = new THREE.Group();
+shelfUnit.position.set(0, 0.15, -0.25);
+addBox(shelfUnit, 1.65, 1.85, 0.08, MAT.offWhite, 0, 0.925, -0.26);
+addBox(shelfUnit, 0.09, 1.92, 0.62, MAT.navyDark, -0.80, 0.96, 0);
+addBox(shelfUnit, 0.09, 1.92, 0.62, MAT.navyDark, 0.80, 0.96, 0);
+addBox(shelfUnit, 1.72, 0.12, 0.68, MAT.navyMid, 0, 1.94, 0.02);
+addBox(shelfUnit, 1.64, 0.04, 0.04, MAT.blueAccent, 0, 1.94, 0.36, false, false);
+
+const shelfHeights = [0.30, 0.86, 1.42];
+const productColors = [MAT.blueAccent, MAT.whiteWall, MAT.woodWarm, MAT.blueSoft, MAT.navyMid, MAT.slateLight];
+const shelfItems = [];
+
+shelfHeights.forEach((sy, rowIdx) => {
+  addBox(shelfUnit, 1.56, 0.06, 0.56, MAT.whiteWall, 0, sy, 0.02);
+  addBox(shelfUnit, 1.54, 0.025, 0.03, MAT.blueSoft, 0, sy - 0.01, 0.30, false, false);
+  for (let i = 0; i < 5; i++) {
+    const px = -0.58 + i * 0.29;
+    const mat = productColors[(rowIdx * 3 + i) % productColors.length];
+    let item;
+    if ((rowIdx + i) % 3 === 0) {
+      item = new THREE.Group();
+      addCyl(item, 0.095, 0.095, 0.32, 16, mat, 0, 0.16, 0);
+      addCyl(item, 0.06, 0.06, 0.05, 14, MAT.navyDark, 0, 0.34, 0);
+      item.position.set(px, sy + 0.03, 0.06);
+    } else if ((rowIdx + i) % 3 === 1) {
+      const h = 0.34 + ((i + rowIdx) % 2) * 0.06;
+      item = addBox(shelfUnit, 0.19, h, 0.22, mat, px, sy + 0.03 + h / 2, 0.04);
+      item.userData.baseY = item.position.y;
+      shelfItems.push(item);
+      continue;
+    } else {
+      item = new THREE.Group();
+      addBox(item, 0.21, 0.13, 0.22, mat, 0, 0.065, 0);
+      addBox(item, 0.19, 0.12, 0.20, MAT.offWhite, 0, 0.19, 0);
+      item.position.set(px, sy + 0.03, 0.05);
+    }
+    item.userData.baseY = item.position.y;
+    shelfUnit.add(item);
+    shelfItems.push(item);
+  }
+});
+addBox(shelfUnit, 0.72, 0.24, 0.44, MAT.navyMid, -0.35, 0.12, 0.68);
+addBox(shelfUnit, 0.24, 0.22, 0.28, MAT.blueSoft, -0.48, 0.26, 0.68);
+addBox(shelfUnit, 0.24, 0.26, 0.28, MAT.whiteWall, -0.20, 0.28, 0.68);
+
+modGoods.add(shelfUnit);
+worldRoot.add(modGoods);
+
+// MODULE 2: STOCKROOM (موجودی)
+const modStock = new THREE.Group();
+const pedStock = createPedestal(2.20);
+modStock.add(pedStock);
+
+const stockGroup = new THREE.Group();
+stockGroup.position.set(0, 0.15, 0);
+
+addBox(stockGroup, 1.56, 0.05, 1.46, MAT.woodWarm, 0, 0.11, 0);
+[-0.64, 0, 0.64].forEach(px => {
+  addBox(stockGroup, 0.16, 0.09, 1.42, MAT.cardboardDark, px, 0.045, 0);
+});
+
+function addCarton(parent, w, h, d, x, y, z, rotY = 0, dark = false) {
+  const c = new THREE.Group();
+  c.position.set(x, y, z);
+  c.rotation.y = rotY;
+  addBox(c, w, h, d, dark ? MAT.cardboardDark : MAT.cardboard, 0, h / 2, 0);
+  addBox(c, w + 0.01, 0.012, 0.12, MAT.tape, 0, h + 0.005, 0, false, true);
+  addBox(c, w * 0.34, h * 0.22, 0.015, MAT.whiteWall, -w * 0.22, h * 0.68, d / 2 + 0.005, false, false);
+  addBox(c, w * 0.22, h * 0.05, 0.018, MAT.blueAccent, -w * 0.22, h * 0.72, d / 2 + 0.008, false, false);
+  parent.add(c);
+  return c;
+}
+
+addCarton(stockGroup, 0.72, 0.56, 0.68, -0.34, 0.135, -0.26, 0.02, false);
+addCarton(stockGroup, 0.66, 0.52, 0.64, 0.36, 0.135, -0.24, -0.04, true);
+addCarton(stockGroup, 0.68, 0.48, 0.58, -0.26, 0.135, 0.36, 0.05, true);
+addCarton(stockGroup, 0.58, 0.46, 0.54, -0.18, 0.695, -0.22, -0.06, false);
+addCarton(stockGroup, 0.50, 0.42, 0.48, 0.34, 0.655, -0.20, 0.08, false);
+addBox(stockGroup, 0.34, 0.62, 0.30, MAT.navyDark, 0.44, 0.445, 0.38);
+addBox(stockGroup, 0.28, 0.06, 0.24, MAT.blueAccent, 0.44, 0.77, 0.38, false, false);
+
+modStock.add(stockGroup);
+worldRoot.add(modStock);
+
+// MODULE 3: CHECKOUT COUNTER (فروش)
+const modSales = new THREE.Group();
+const pedSales = createPedestal(2.20);
+modSales.add(pedSales);
+
+const counterGroup = new THREE.Group();
+counterGroup.position.set(0, 0.15, 0);
+
+addBox(counterGroup, 1.68, 0.76, 0.66, MAT.whiteWall, 0, 0.38, -0.12);
+addBox(counterGroup, 1.72, 0.08, 0.72, MAT.woodWarm, 0, 0.79, -0.12);
+addBox(counterGroup, 1.66, 0.12, 0.68, MAT.navyDark, 0, 0.06, -0.12);
+addBox(counterGroup, 0.58, 0.76, 0.72, MAT.offWhite, -0.55, 0.38, 0.48);
+addBox(counterGroup, 0.62, 0.08, 0.76, MAT.woodWarm, -0.55, 0.79, 0.48);
+addBox(counterGroup, 1.44, 0.045, 0.03, MAT.blueAccent, 0, 0.58, 0.22, false, false);
+
+const posStand = new THREE.Group();
+posStand.position.set(-0.22, 0.83, -0.14);
+addBox(posStand, 0.28, 0.04, 0.24, MAT.navyDark, 0, 0.02, 0);
+addBox(posStand, 0.09, 0.24, 0.09, MAT.navyMid, 0, 0.15, -0.04);
+const posScreen = new THREE.Group();
+posScreen.position.set(0, 0.34, 0.02);
+posScreen.rotation.x = -0.32;
+addBox(posScreen, 0.52, 0.36, 0.045, MAT.navyDark, 0, 0, 0);
+addBox(posScreen, 0.46, 0.30, 0.015, MAT.screenBlank, 0, 0, 0.022, false, false);
+addBox(posScreen, 0.05, 0.05, 0.018, MAT.blueGlow, 0.16, 0.09, 0.026, false, false);
+posStand.add(posScreen);
+counterGroup.add(posStand);
+
+addBox(counterGroup, 0.24, 0.16, 0.28, MAT.navyMid, 0.22, 0.91, -0.12);
+addBox(counterGroup, 0.14, 0.12, 0.02, MAT.whiteWall, 0.22, 1.03, -0.14);
+
+const basket = new THREE.Group();
+basket.position.set(0.56, 0.83, -0.08);
+addBox(basket, 0.42, 0.20, 0.32, MAT.blueAccent, 0, 0.10, 0);
+addBox(basket, 0.34, 0.16, 0.24, MAT.navyDark, 0, 0.13, 0);
+addBox(basket, 0.14, 0.22, 0.14, MAT.whiteWall, -0.07, 0.22, 0);
+addCyl(basket, 0.06, 0.06, 0.24, 14, MAT.woodWarm, 0.08, 0.23, 0);
+counterGroup.add(basket);
+
+modSales.add(counterGroup);
+worldRoot.add(modSales);
+
+// MODULE 4: REPORT DOCUMENT (گزارش) — clean separation between bars & donut ring
+const modReport = new THREE.Group();
+const pedReport = createPedestal(2.20);
+modReport.add(pedReport);
+
+const reportGroup = new THREE.Group();
+reportGroup.position.set(0, 0.15, 0);
+
+addBox(reportGroup, 1.24, 0.14, 0.82, MAT.navyDark, 0, 0.07, 0.04);
+addBox(reportGroup, 0.46, 0.48, 0.16, MAT.navyMid, 0, 0.34, -0.16);
+
+const folio = new THREE.Group();
+folio.position.set(0, 0.86, 0.06);
+folio.rotation.x = -0.34;
+addBox(folio, 1.32, 1.44, 0.09, MAT.whiteWall, 0, 0, 0);
+addBox(folio, 1.08, 0.12, 0.04, MAT.navyDark, 0, 0.54, 0.055);
+addBox(folio, 0.44, 0.05, 0.045, MAT.blueAccent, 0.32, 0.36, 0.055, false, false);
+addBox(folio, 0.64, 0.04, 0.04, MAT.slateLight, 0.22, 0.25, 0.055, false, false);
+
+const reportBars = [];
+const barHeights = [0.28, 0.46, 0.36, 0.58];
+barHeights.forEach((bh, i) => {
+  const bx = -0.45 + i * 0.155;
+  const mat = i === 3 ? MAT.blueAccent : (i === 1 ? MAT.blueSoft : MAT.navyMid);
+  const bar = addBox(folio, 0.10, bh, 0.08, mat, bx, -0.52 + bh / 2, 0.08);
+  bar.userData.baseH = bh;
+  reportBars.push(bar);
+});
+
+const ringGeo = new THREE.TorusGeometry(0.145, 0.042, 16, 36);
+const ringMesh = new THREE.Mesh(ringGeo, MAT.blueAccent);
+ringMesh.position.set(0.36, -0.22, 0.08);
+ringMesh.castShadow = true;
+folio.add(ringMesh);
+
+const innerDisk = new THREE.Mesh(new THREE.CylinderGeometry(0.08, 0.08, 0.05, 20), MAT.offWhite);
+innerDisk.rotation.x = Math.PI / 2;
+innerDisk.position.set(0.36, -0.22, 0.07);
+folio.add(innerDisk);
+
+reportGroup.add(folio);
+modReport.add(reportGroup);
+worldRoot.add(modReport);
+
+// COHESIVE SHOP ARCHITECTURAL CUTAWAY SHELL
+const shopShell = new THREE.Group();
+addBox(shopShell, 5.08, 0.26, 5.08, MAT.plinthBase, 0, -0.17, 0);
+addBox(shopShell, 4.98, 0.05, 4.98, MAT.blueAccent, 0, -0.02, 0, false, false);
+addBox(shopShell, 4.96, 2.50, 0.16, MAT.whiteWall, 0, 1.22, -2.44);
+addBox(shopShell, 5.00, 0.18, 0.20, MAT.navyDark, 0, 0.08, -2.44);
+addBox(shopShell, 5.02, 0.12, 0.22, MAT.navyMid, 0, 2.48, -2.44);
+addBox(shopShell, 0.16, 2.50, 4.96, MAT.offWhite, -2.44, 1.22, 0);
+addBox(shopShell, 0.20, 0.18, 5.00, MAT.navyDark, -2.44, 0.08, 0);
+addBox(shopShell, 0.22, 0.12, 5.02, MAT.navyMid, -2.44, 2.48, 0);
+addBox(shopShell, 0.08, 1.30, 2.10, MAT.glass, -2.44, 1.38, 0.35, false, false);
+addBox(shopShell, 0.22, 0.08, 2.20, MAT.navyDark, -2.44, 2.04, 0.35);
+addBox(shopShell, 0.24, 0.04, 2.20, MAT.blueAccent, -2.44, 2.10, 0.35, false, false);
+addBox(shopShell, 2.5, 0.05, 0.05, MAT.navyDark, 0, 2.44, 0);
+[-0.82, 0.82].forEach(lx => {
+  addCyl(shopShell, 0.012, 0.012, 0.35, 8, MAT.slate, lx, 2.26, 0);
+  addCyl(shopShell, 0.08, 0.15, 0.14, 16, MAT.navyMid, lx, 2.06, 0);
+});
+worldRoot.add(shopShell);
+
+// CENTRAL CONCEPTUAL HUB & 3D CONDUITS
+const hubGroup = new THREE.Group();
+hubGroup.position.set(0, 0.22, 0);
+const hubBase = new THREE.Mesh(new THREE.CylinderGeometry(0.62, 0.70, 0.14, 32), MAT.navyDark);
+hubBase.receiveShadow = true;
+hubBase.castShadow = true;
+hubGroup.add(hubBase);
+
+const hubRing = new THREE.Mesh(new THREE.TorusGeometry(0.50, 0.030, 16, 48), MAT.blueGlow);
+hubRing.rotation.x = Math.PI / 2;
+hubRing.position.y = 0.09;
+hubGroup.add(hubRing);
+
+const hubCore = new THREE.Mesh(new THREE.OctahedronGeometry(0.28, 0), MAT.glass);
+hubCore.position.y = 0.52;
+hubGroup.add(hubCore);
+
+const hubInner = new THREE.Mesh(new THREE.OctahedronGeometry(0.14, 0), MAT.blueGlow);
+hubInner.position.y = 0.52;
+hubGroup.add(hubInner);
+worldRoot.add(hubGroup);
+
+// Compact vs Expanded positions (tuned so ALL 4 modules fit 100% inside 9:16 with clean margins!)
+const POS_COMPACT = {
+  goods:  new THREE.Vector3(-1.16, 0, -1.16),
+  stock:  new THREE.Vector3( 1.16, 0, -1.16),
+  sales:  new THREE.Vector3(-1.16, 0,  1.16),
+  report: new THREE.Vector3( 1.16, 0,  1.16),
+};
+
+const POS_EXPANDED = {
+  goods:  new THREE.Vector3(-1.95, 0.18, -1.95),
+  stock:  new THREE.Vector3( 1.95, 0.18, -1.95),
+  sales:  new THREE.Vector3(-1.95, 0.18,  1.95),
+  report: new THREE.Vector3( 1.95, 0.18,  1.95),
+};
+
+const conduitsGroup = new THREE.Group();
+worldRoot.add(conduitsGroup);
+
+const conduitDefs = [
+  { a: POS_EXPANDED.goods,  b: new THREE.Vector3(0, 0.28, 0), delay: 0.0 },
+  { a: POS_EXPANDED.stock,  b: new THREE.Vector3(0, 0.28, 0), delay: 0.15 },
+  { a: POS_EXPANDED.sales,  b: new THREE.Vector3(0, 0.28, 0), delay: 0.30 },
+  { a: POS_EXPANDED.report, b: new THREE.Vector3(0, 0.28, 0), delay: 0.45 },
+  { a: POS_EXPANDED.goods,  b: POS_EXPANDED.stock,  delay: 0.55 },
+  { a: POS_EXPANDED.stock,  b: POS_EXPANDED.report, delay: 0.65 },
+  { a: POS_EXPANDED.report, b: POS_EXPANDED.sales,  delay: 0.75 },
+  { a: POS_EXPANDED.sales,  b: POS_EXPANDED.goods,  delay: 0.85 },
+];
+
+const conduitMeshes = [];
+const pulseSpheres = [];
+
+conduitDefs.forEach((def, idx) => {
+  const p0 = def.a.clone().setY(0.18);
+  const p2 = def.b.clone().setY(0.18);
+  const mid = p0.clone().lerp(p2, 0.5);
+  mid.y = idx < 4 ? 0.42 : 0.24;
+  const curve = new THREE.QuadraticBezierCurve3(p0, mid, p2);
+  const tubeGeo = new THREE.TubeGeometry(curve, 44, idx < 4 ? 0.042 : 0.028, 10, false);
+  const mat = new THREE.MeshStandardMaterial({
+    color: 0x60A5FA,
+    emissive: 0x2563EB,
+    emissiveIntensity: 1.15,
+    transparent: true,
+    opacity: 0.92,
+    roughness: 0.2,
+  });
+  const mesh = new THREE.Mesh(tubeGeo, mat);
+  conduitsGroup.add(mesh);
+  conduitMeshes.push({ mesh, curve, delay: def.delay, totalIndex: tubeGeo.index.count });
+
+  const orb = new THREE.Mesh(
+    new THREE.SphereGeometry(idx < 4 ? 0.092 : 0.072, 14, 14),
+    new THREE.MeshBasicMaterial({ color: 0xDBEAFE, transparent: true, opacity: 0.95 })
+  );
+  conduitsGroup.add(orb);
+  pulseSpheres.push({ orb, curve, speed: idx < 4 ? 0.45 : 0.34, phase: idx * 0.23 });
+});
+
+// Independent shell materials allow a smooth fade without affecting the modules.
+const shellFadeMaterials = [];
+{
+  const clones = new Map();
+  shopShell.traverse(o => {
+    if (!o.isMesh) return;
+    if (!clones.has(o.material)) {
+      const m = o.material.clone();
+      clones.set(o.material, m);
+      shellFadeMaterials.push({ mat: m, opacity: m.opacity, transparent: m.transparent, depthWrite: m.depthWrite });
+    }
+    o.material = clones.get(o.material);
+  });
+}
+
+const elBadge = document.getElementById('concept-badge');
+const elHook = document.getElementById('hook-box');
+const elCoordHdr = document.getElementById('coord-header');
+const elCta = document.getElementById('cta-card');
+const elSubWrap = document.getElementById('subtitle-wrap');
+const elSubText = document.getElementById('subtitle-text');
+const elCover = document.getElementById('cover-overlay');
+
+const pills = {
+  goods:  { el: document.getElementById('pill-goods'),  mod: modGoods,  yOff: 2.55, xShift: 0 },
+  stock:  { el: document.getElementById('pill-stock'),  mod: modStock,  yOff: 1.85, xShift: -10 },
+  sales:  { el: document.getElementById('pill-sales'),  mod: modSales,  yOff: 1.85, xShift: 10 },
+  report: { el: document.getElementById('pill-report'), mod: modReport, yOff: 2.10, xShift: 0 },
+};
+
+function projectToScreen(vec3) {
+  const v = vec3.clone().project(camera);
+  return {
+    x: (v.x * 0.5 + 0.5) * 1080,
+    y: (-v.y * 0.5 + 0.5) * 1920,
+  };
+}
+
+window.renderFrame = function renderFrame(t, opts = {}) {
+  const isCover = Boolean(opts.coverMode);
+
+  const rise = easeOutCubic(t / 1.25);
+  worldRoot.position.y = lerp(-1.8, -0.35, rise);
+
+  const expandIn = easeInOutCubic((t - 3.1) / 2.0);
+  const expandOut = easeInOutCubic((t - 16.0) / 2.1);
+  const expand = isCover ? 1.0 : clamp(expandIn - expandOut, 0, 1);
+
+  const modules = [
+    { key: 'goods',  obj: modGoods,  ped: pedGoods,  idx: 0 },
+    { key: 'stock',  obj: modStock,  ped: pedStock,  idx: 1 },
+    { key: 'sales',  obj: modSales,  ped: pedSales,  idx: 2 },
+    { key: 'report', obj: modReport, ped: pedReport, idx: 3 },
+  ];
+
+  let activeKey = null;
+  if (!isCover && t >= 10.2 && t <= 15.4) {
+    const idx = Math.floor((t - 10.2) / 1.25);
+    activeKey = ['goods', 'stock', 'sales', 'report'][clamp(idx, 0, 3)];
+  }
+
+  modules.forEach(({ key, obj, ped, idx }) => {
+    const pC = POS_COMPACT[key];
+    const pE = POS_EXPANDED[key];
+    const stagger = easeInOutCubic((t - (3.1 + idx * 0.22)) / 1.6) - easeInOutCubic((t - (16.0 + idx * 0.14)) / 1.8);
+    const k = isCover ? 1.0 : clamp(stagger, 0, 1);
+    obj.position.lerpVectors(pC, pE, k);
+    const floatAmp = k * 0.055;
+    const isAct = (key === activeKey);
+    obj.position.y += Math.sin(t * 2.1 + idx * 1.4) * floatAmp + (isAct ? 0.14 : 0);
+
+    ped.userData.trimMat.emissive.setHex(isAct ? 0x2563EB : 0x000000);
+    ped.userData.trimMat.emissiveIntensity = isAct ? 1.15 : 0.0;
+  });
+
+  shelfItems.forEach((item, i) => {
+    const pop = easeOutBack((t - (0.35 + (i % 6) * 0.08)) / 0.65);
+    item.scale.setScalar(clamp(pop, 0.01, 1.0));
+  });
+  reportBars.forEach((bar, i) => {
+    const breathe = 1.0 + 0.12 * Math.sin(t * 2.4 + i * 0.8) * expand;
+    bar.scale.y = breathe;
+    bar.position.y = -0.52 + (bar.userData.baseH * breathe) / 2;
+  });
+
+  const shellVis = isCover ? 0 : clamp(1.0 - smoothstep(2.9, 3.9, t) + smoothstep(16.9, 18.2, t), 0, 1);
+  shopShell.visible = shellVis > 0.01;
+  shopShell.position.y = lerp(-0.35, 0.0, easeOutCubic(shellVis));
+  shopShell.scale.setScalar(lerp(0.94, 1.0, easeOutCubic(shellVis)));
+  shellFadeMaterials.forEach(({ mat, opacity, transparent, depthWrite }) => {
+    const fading = shellVis < 0.999;
+    const nextTransparent = transparent || fading;
+    if (mat.transparent !== nextTransparent) {
+      mat.transparent = nextTransparent;
+      mat.needsUpdate = true;
+    }
+    mat.opacity = opacity * shellVis;
+    mat.depthWrite = fading ? false : depthWrite;
+  });
+
+  const hubScale = isCover ? 1.0 : clamp(easeOutBack((t - 5.1) / 0.9) - smoothstep(16.0, 17.1, t), 0, 1);
+  hubGroup.visible = hubScale > 0.01;
+  hubGroup.scale.setScalar(Math.max(0.001, hubScale));
+  hubCore.rotation.y = t * 0.9;
+  hubInner.rotation.y = -t * 1.4;
+  hubCore.position.y = 0.52 + Math.sin(t * 2.6) * 0.055;
+  hubInner.position.y = hubCore.position.y;
+
+  const conduitRetract = isCover ? 0 : smoothstep(15.9, 17.0, t);
+  conduitMeshes.forEach((c) => {
+    const drawStart = 5.45 + c.delay * 2.1;
+    const prog = isCover ? 1.0 : clamp(easeOutCubic((t - drawStart) / 0.95) * (1.0 - conduitRetract), 0, 1);
+    c.mesh.visible = prog > 0.01;
+    c.mesh.geometry.setDrawRange(0, Math.floor(c.totalIndex * prog));
+    c.mesh.material.opacity = 0.92 * (1.0 - conduitRetract);
+  });
+
+  const pulseAlpha = isCover ? 0.92 : clamp(smoothstep(6.8, 7.6, t) * (1.0 - conduitRetract), 0, 1);
+  pulseSpheres.forEach((p) => {
+    p.orb.visible = pulseAlpha > 0.05;
+    if (p.orb.visible) {
+      const u = (t * p.speed + p.phase) % 1.0;
+      p.orb.position.copy(p.curve.getPoint(u));
+      p.orb.material.opacity = pulseAlpha;
+    }
+  });
+
+  // Continuous 3D orbital camera with deterministic framing for the vertical canvas.
+  camera.clearViewOffset();
+  let azim = Math.PI / 4;
+  let elev = 0.58;
+  let dist = 30.0;
+  let lookY = 0.75;
+
+  function placeCamera() {
+    camera.position.set(
+      Math.sin(azim) * Math.cos(elev) * dist,
+      Math.sin(elev) * dist + lookY,
+      Math.cos(azim) * Math.cos(elev) * dist
+    );
+    camera.lookAt(0, lookY, 0);
+    camera.updateMatrixWorld();
+  }
+
+  if (isCover) {
+    azim = 0.785;
+    elev = 0.64;
+    dist = 29.2;
+    lookY = 1.05;
+    placeCamera();
+  } else {
+    const progress = clamp(t / 24.0, 0, 1);
+    // Smooth azimuth sway of ±9° around the 45° isometric diagonal.
+    azim = Math.PI / 4 - (9.0 * Math.PI / 180.0) * Math.cos(2.0 * Math.PI * progress);
+    const expandedView = smoothstep(2.8, 6.0, t) * (1.0 - smoothstep(15.8, 18.6, t));
+    elev = lerp(0.56, 0.62, progress) + 0.045 * expandedView;
+
+    // Subtle push-in through the middle and a gentle pull-back toward the end.
+    const desiredWidth = lerp(910, 960, Math.sin(Math.PI * progress));
+    const targetCenterY = 975 + 10 * expandedView;
+
+    // Stable module envelopes follow the layout without reacting to small
+    // floating motions or to individual shelf products appearing.
+    const fitPoints = [];
+    const shellPoints = [];
+    modules.forEach(({ key, obj }) => {
+      const top = key === 'goods' ? 1.85 : key === 'report' ? 1.45 : 1.15;
+      for (const dx of [-1.12, 1.12])
+        for (const dz of [-1.12, 1.12]) {
+          fitPoints.push(new THREE.Vector3(obj.position.x + dx, -0.57, obj.position.z + dz));
+          fitPoints.push(new THREE.Vector3(obj.position.x + dx, top, obj.position.z + dz));
+        }
+    });
+    for (const x of [-2.55, 2.55])
+      for (const z of [-2.55, 2.55]) {
+        shellPoints.push(new THREE.Vector3(x, -0.65, z));
+        if (!(x > 0 && z > 0)) shellPoints.push(new THREE.Vector3(x, 2.19, z));
+      }
+
+    const tmp = new THREE.Vector3();
+    function bounds(pts) {
+      let x0=Infinity, x1=-Infinity, y0=Infinity, y1=-Infinity;
+      for (const p of pts) {
+        tmp.copy(p).project(camera);
+        const x=(tmp.x*0.5+0.5)*1080;
+        const y=(-tmp.y*0.5+0.5)*1920;
+        x0=Math.min(x0,x); x1=Math.max(x1,x);
+        y0=Math.min(y0,y); y1=Math.max(y1,y);
+      }
+      return {x0,x1,y0,y1};
+    }
+    function measure(d) {
+      dist=d;
+      placeCamera();
+      const a=bounds(fitPoints), b=bounds(shellPoints);
+      // Frame the shell fully while it is visibly fading in or out.
+      const shellFrame=smoothstep(0.0,0.45,shellVis);
+      return {
+        x0:lerp(a.x0,Math.min(a.x0,b.x0),shellFrame),
+        x1:lerp(a.x1,Math.max(a.x1,b.x1),shellFrame),
+        y0:lerp(a.y0,Math.min(a.y0,b.y0),shellFrame),
+        y1:lerp(a.y1,Math.max(a.y1,b.y1),shellFrame)
+      };
+    }
+
+    let lo=12, hi=80;
+    for(let i=0;i<22;i++) {
+      const mid=(lo+hi)/2;
+      const m=measure(mid);
+      if((m.x1-m.x0)>desiredWidth || (m.y1-m.y0)>1080) lo=mid;
+      else hi=mid;
+    }
+    const fitted=measure(hi);
+    const shiftX=(fitted.x0+fitted.x1)/2-540;
+    // The world itself rises during the opening, preserving the entrance animation.
+    const shiftY=(fitted.y0+fitted.y1)/2-targetCenterY;
+    camera.setViewOffset(1080,1920,shiftX,shiftY,1080,1920);
+    camera.updateMatrixWorld();
+  }
+
+  renderer.render(scene, camera);
+
+  if (isCover) {
+    elCover.classList.add('visible');
+    elBadge.style.opacity = '0';
+    elHook.style.opacity = '0';
+    elCoordHdr.style.opacity = '0';
+    elCta.style.opacity = '0';
+    elSubWrap.style.opacity = '0';
+    Object.values(pills).forEach(p => { p.el.style.opacity = '0'; });
+    return;
+  } else {
+    elCover.classList.remove('visible');
+  }
+
+  const hookOp = smoothstep(0.15, 0.65, t) * (1.0 - smoothstep(2.65, 3.15, t));
+  elHook.style.opacity = hookOp.toFixed(3);
+  elHook.style.transform = 'translateY(' + lerp(18, 0, smoothstep(0.15, 0.65, t)).toFixed(1) + 'px)';
+
+  const badgeOp = smoothstep(9.2, 9.9, t);
+  elBadge.style.opacity = badgeOp.toFixed(3);
+  elBadge.style.transform = 'translateX(-50%) translateY(' + lerp(-10, 0, badgeOp).toFixed(1) + 'px)';
+
+  const coordOp = smoothstep(9.5, 10.2, t) * (1.0 - smoothstep(15.3, 15.9, t));
+  elCoordHdr.style.opacity = coordOp.toFixed(3);
+  elCoordHdr.style.transform = 'translateY(' + lerp(14, 0, smoothstep(9.5, 10.2, t)).toFixed(1) + 'px)';
+
+  const pillOrder = ['goods', 'stock', 'sales', 'report'];
+  pillOrder.forEach((key, idx) => {
+    const p = pills[key];
+    const pIn = smoothstep(9.6 + idx * 0.22, 10.05 + idx * 0.22, t);
+    const pOut = 1.0 - smoothstep(15.35, 15.85, t);
+    const op = pIn * pOut;
+    p.el.style.opacity = op.toFixed(3);
+    if (op > 0.01) {
+      const worldPt = p.mod.position.clone().add(new THREE.Vector3(0, p.yOff, 0));
+      const scr = projectToScreen(worldPt);
+      const cx = clamp(scr.x + p.xShift, 210, 870);
+      const cy = clamp(scr.y, 465, 1340);
+      p.el.style.left = cx.toFixed(1) + 'px';
+      p.el.style.top = cy.toFixed(1) + 'px';
+      const sc = lerp(0.86, key === activeKey ? 1.07 : 1.0, pIn);
+      p.el.style.transform = 'translate(-50%, -50%) scale(' + sc.toFixed(3) + ')';
+      if (key === activeKey) p.el.classList.add('active');
+      else p.el.classList.remove('active');
+    }
+  });
+
+  const ctaIn = smoothstep(17.8, 18.5, t);
+  elCta.style.opacity = ctaIn.toFixed(3);
+  elCta.style.transform = 'translateY(' + lerp(20, 0, ctaIn).toFixed(1) + 'px)';
+
+  let activeSub = null;
+  for (const s of SUBTITLES) {
+    if (t >= s.start && t <= s.end) {
+      activeSub = s;
+      break;
+    }
+  }
+  if (activeSub) {
+    const fadeIn = smoothstep(activeSub.start, activeSub.start + 0.16, t);
+    const fadeOut = 1.0 - smoothstep(activeSub.end - 0.16, activeSub.end, t);
+    const op = Math.min(fadeIn, fadeOut);
+    elSubText.textContent = activeSub.text;
+    elSubWrap.style.opacity = op.toFixed(3);
+    elSubWrap.style.transform = 'translateY(' + lerp(8, 0, fadeIn).toFixed(1) + 'px)';
+  } else {
+    elSubWrap.style.opacity = '0';
+  }
+};
+
+window.__SCENE_READY__ = true;
+</script>
+</body>
+</html>
