@@ -1,0 +1,1316 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=1080, height=1920, initial-scale=1.0" />
+<title>QTaraz — 07 از بارکد تا رسید</title>
+<style>
+  @font-face {
+    font-family: 'Vazirmatn';
+    src: url('file:///workspace/qtaraz-media-lab/fonts/Vazirmatn-Regular.ttf') format('truetype');
+    font-weight: 400;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'Vazirmatn';
+    src: url('file:///workspace/qtaraz-media-lab/fonts/Vazirmatn-Medium.ttf') format('truetype');
+    font-weight: 500;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'Vazirmatn';
+    src: url('file:///workspace/qtaraz-media-lab/fonts/Vazirmatn-Bold.ttf') format('truetype');
+    font-weight: 700;
+    font-style: normal;
+  }
+  @font-face {
+    font-family: 'Vazirmatn';
+    src: url('file:///workspace/qtaraz-media-lab/fonts/Vazirmatn-ExtraBold.ttf') format('truetype');
+    font-weight: 800;
+    font-style: normal;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: #0B162C;
+    font-family: 'Vazirmatn', sans-serif;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: geometricPrecision;
+  }
+
+  #stage {
+    position: relative;
+    width: 1080px;
+    height: 1920px;
+    overflow: hidden;
+    background: radial-gradient(circle at 50% 38%, #162B52 0%, #0F1E3A 55%, #091326 100%);
+  }
+
+  svg#scene {
+    position: absolute;
+    inset: 0;
+    width: 1080px;
+    height: 1920px;
+    display: block;
+  }
+
+  /* Overlay HTML typography for razor-sharp RTL Persian shaping */
+  #ui-layer {
+    position: absolute;
+    inset: 0;
+    width: 1080px;
+    height: 1920px;
+    pointer-events: none;
+  }
+
+  .conceptual-pill {
+    position: absolute;
+    top: 266px;
+    left: 120px;
+    padding: 10px 24px;
+    border-radius: 999px;
+    background: rgba(15, 30, 58, 0.78);
+    border: 1.5px solid rgba(96, 165, 250, 0.45);
+    color: #93C5FD;
+    font-size: 23px;
+    font-weight: 600;
+    letter-spacing: 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+  }
+  .conceptual-pill .dot {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #3B82F6;
+    box-shadow: 0 0 10px #3B82F6;
+  }
+
+  .progress-rail {
+    position: absolute;
+    top: 268px;
+    right: 120px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    direction: rtl;
+  }
+  .rail-step {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1.5px solid rgba(255, 255, 255, 0.12);
+    color: rgba(226, 232, 240, 0.55);
+    font-size: 21px;
+    font-weight: 600;
+  }
+  .rail-step.active {
+    background: rgba(37, 99, 235, 0.26);
+    border-color: #3B82F6;
+    color: #FFFFFF;
+    box-shadow: 0 0 20px rgba(37, 99, 235, 0.35);
+  }
+  .rail-step.done {
+    background: rgba(37, 99, 235, 0.14);
+    border-color: rgba(96, 165, 250, 0.5);
+    color: #BFDBFE;
+  }
+  .rail-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.12);
+    font-size: 17px;
+    font-weight: 700;
+  }
+  .rail-step.active .rail-num {
+    background: #2563EB;
+    color: #FFFFFF;
+  }
+
+  /* Hook headline (Scene 1) */
+  .hook-wrap {
+    position: absolute;
+    top: 345px;
+    left: 115px;
+    right: 115px;
+    text-align: center;
+    direction: rtl;
+  }
+  .hook-kicker {
+    display: inline-block;
+    padding: 8px 24px;
+    border-radius: 999px;
+    background: rgba(37, 99, 235, 0.22);
+    border: 1.5px solid rgba(96, 165, 250, 0.5);
+    color: #93C5FD;
+    font-size: 25px;
+    font-weight: 700;
+    margin-bottom: 24px;
+  }
+  .hook-title {
+    color: #FFFFFF;
+    font-size: 68px;
+    font-weight: 800;
+    line-height: 1.32;
+    text-shadow: 0 12px 32px rgba(0, 0, 0, 0.35);
+  }
+  .hook-title .accent {
+    color: #60A5FA;
+  }
+  .hook-bar {
+    width: 180px;
+    height: 6px;
+    border-radius: 3px;
+    background: linear-gradient(90deg, #2563EB, #60A5FA);
+    margin: 26px auto 0 auto;
+    transform-origin: right center;
+  }
+
+  /* Step title (Scenes 2, 3, 4) */
+  .step-header {
+    position: absolute;
+    top: 365px;
+    left: 120px;
+    right: 120px;
+    text-align: center;
+    direction: rtl;
+  }
+  .step-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 8px 22px;
+    border-radius: 999px;
+    background: rgba(37, 99, 235, 0.22);
+    border: 1.5px solid rgba(59, 130, 246, 0.65);
+    color: #93C5FD;
+    font-size: 25px;
+    font-weight: 700;
+    margin-bottom: 14px;
+  }
+  .step-title {
+    color: #FFFFFF;
+    font-size: 62px;
+    font-weight: 800;
+    line-height: 1.25;
+    text-shadow: 0 10px 28px rgba(0, 0, 0, 0.35);
+  }
+  .step-sub {
+    color: #CBD5E1;
+    font-size: 28px;
+    font-weight: 500;
+    margin-top: 8px;
+  }
+
+  /* Scene 5 Header + Flow Labels + CTA */
+  .s5-header {
+    position: absolute;
+    top: 350px;
+    left: 120px;
+    right: 120px;
+    text-align: center;
+    direction: rtl;
+  }
+  .s5-concept-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 30px;
+    border-radius: 999px;
+    background: rgba(37, 99, 235, 0.26);
+    border: 2px solid #60A5FA;
+    color: #FFFFFF;
+    font-size: 28px;
+    font-weight: 700;
+    box-shadow: 0 0 28px rgba(37, 99, 235, 0.4);
+    margin-bottom: 18px;
+  }
+  .s5-title {
+    color: #FFFFFF;
+    font-size: 56px;
+    font-weight: 800;
+    line-height: 1.25;
+  }
+
+  .flow-labels {
+    position: absolute;
+    top: 825px;
+    left: 115px;
+    right: 115px;
+    display: flex;
+    justify-content: space-between;
+    direction: rtl;
+  }
+  .flow-label-item {
+    width: 248px;
+    text-align: center;
+  }
+  .flow-label-num {
+    display: inline-block;
+    padding: 4px 14px;
+    border-radius: 999px;
+    background: rgba(37, 99, 235, 0.25);
+    border: 1px solid rgba(96, 165, 250, 0.55);
+    color: #93C5FD;
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+  .flow-label-text {
+    color: #FFFFFF;
+    font-size: 28px;
+    font-weight: 700;
+  }
+
+  .cta-card {
+    position: absolute;
+    top: 970px;
+    left: 125px;
+    right: 125px;
+    padding: 36px 40px;
+    border-radius: 28px;
+    background: linear-gradient(135deg, rgba(255, 255, 255, 0.12) 0%, rgba(37, 99, 235, 0.18) 100%);
+    border: 2px solid rgba(96, 165, 250, 0.55);
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.38);
+    text-align: center;
+    direction: rtl;
+  }
+  .cta-kicker {
+    color: #93C5FD;
+    font-size: 25px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+  .cta-question {
+    color: #FFFFFF;
+    font-size: 46px;
+    font-weight: 800;
+    line-height: 1.38;
+  }
+
+  /* Cover-only title layout */
+  .cover-wrap {
+    position: absolute;
+    top: 335px;
+    left: 115px;
+    right: 115px;
+    text-align: center;
+    direction: rtl;
+    display: none;
+  }
+  .cover-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 26px;
+    border-radius: 999px;
+    background: rgba(37, 99, 235, 0.25);
+    border: 1.5px solid #60A5FA;
+    color: #BFDBFE;
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 24px;
+  }
+  .cover-title {
+    color: #FFFFFF;
+    font-size: 86px;
+    font-weight: 800;
+    line-height: 1.22;
+    text-shadow: 0 14px 36px rgba(0, 0, 0, 0.4);
+  }
+  .cover-sub {
+    color: #93C5FD;
+    font-size: 38px;
+    font-weight: 600;
+    margin-top: 20px;
+  }
+
+  /* Burned-in Subtitle Pill inside safe zone (y: 1365..1480) */
+  #subtitle-box {
+    position: absolute;
+    bottom: 430px; /* 1920 - 430 = 1490 bottom edge -> safely above 1520! */
+    left: 118px;
+    right: 118px;
+    display: flex;
+    justify-content: center;
+    direction: rtl;
+  }
+  #subtitle-pill {
+    max-width: 840px;
+    padding: 16px 32px;
+    border-radius: 20px;
+    background: rgba(9, 19, 38, 0.84);
+    border: 1.5px solid rgba(96, 165, 250, 0.38);
+    color: #F8FAFC;
+    font-size: 33px;
+    font-weight: 700;
+    line-height: 1.45;
+    text-align: center;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.42);
+    opacity: 0;
+  }
+</style>
+</head>
+<body>
+<div id="stage">
+  <svg id="scene" viewBox="0 0 1080 1920" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <!-- Background dot grid -->
+      <pattern id="dotGrid" width="44" height="44" patternUnits="userSpaceOnUse">
+        <circle cx="22" cy="22" r="1.6" fill="#FFFFFF" opacity="0.065" />
+      </pattern>
+
+      <!-- Subtle card shadow -->
+      <filter id="cardShadow" x="-25%" y="-25%" width="150%" height="150%">
+        <feDropShadow dx="0" dy="22" stdDeviation="24" flood-color="#040B18" flood-opacity="0.48" />
+      </filter>
+
+      <!-- Electric blue glow -->
+      <filter id="blueGlow" x="-40%" y="-40%" width="180%" height="180%">
+        <feGaussianBlur stdDeviation="10" result="blur" />
+        <feMerge>
+          <feMergeNode in="blur" />
+          <feMergeNode in="SourceGraphic" />
+        </feMerge>
+      </filter>
+
+      <!-- Scan beam vertical gradient -->
+      <linearGradient id="beamGrad" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#38BDF8" stop-opacity="0" />
+        <stop offset="45%" stop-color="#3B82F6" stop-opacity="0.42" />
+        <stop offset="50%" stop-color="#FFFFFF" stop-opacity="0.98" />
+        <stop offset="55%" stop-color="#3B82F6" stop-opacity="0.42" />
+        <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
+      </linearGradient>
+
+      <!-- Blue accent card gradient -->
+      <linearGradient id="blueGrad" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#3B82F6" />
+        <stop offset="100%" stop-color="#1D4ED8" />
+      </linearGradient>
+
+      <!-- Soft white surface gradient -->
+      <linearGradient id="whiteCard" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#FFFFFF" />
+        <stop offset="100%" stop-color="#EEF2F8" />
+      </linearGradient>
+
+      <!-- Box shading -->
+      <linearGradient id="boxFront" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#F8FAFC" />
+        <stop offset="100%" stop-color="#DBE4F0" />
+      </linearGradient>
+      <linearGradient id="boxTop" x1="0" y1="0" x2="1" y2="1">
+        <stop offset="0%" stop-color="#FFFFFF" />
+        <stop offset="100%" stop-color="#E2E8F0" />
+      </linearGradient>
+
+      <!-- Receipt clip mask for Scene 4 -->
+      <clipPath id="receiptClip">
+        <rect id="receipt-clip-rect" x="300" y="610" width="480" height="0" />
+      </clipPath>
+    </defs>
+
+    <!-- Background architectural grid & living subtle rings -->
+    <rect x="0" y="0" width="1080" height="1920" fill="url(#dotGrid)" />
+    <g id="bg-orbits" opacity="0.24">
+      <circle id="bg-ring-1" cx="540" cy="860" r="340" fill="none" stroke="#3B82F6" stroke-width="1.5" stroke-dasharray="10 14" />
+      <circle id="bg-ring-2" cx="540" cy="860" r="460" fill="none" stroke="#93C5FD" stroke-width="1" stroke-dasharray="4 18" opacity="0.6" />
+    </g>
+
+    <!-- Subtle safe-area framing corner ticks (decorative, crisp editorial feel) -->
+    <g stroke="#60A5FA" stroke-width="2" opacity="0.22" fill="none">
+      <path d="M 116 290 L 116 266 L 140 266" />
+      <path d="M 964 290 L 964 266 L 940 266" />
+      <path d="M 116 1490 L 116 1514 L 140 1514" />
+      <path d="M 964 1490 L 964 1514 L 940 1514" />
+    </g>
+
+    <!-- ================= SCENE 1: PRODUCT BOX + BARCODE TAG ================= -->
+    <g id="scene1-group" opacity="0">
+      <!-- Ground shadow -->
+      <ellipse id="s1-shadow" cx="540" cy="1165" rx="185" ry="26" fill="#030914" opacity="0.45" />
+
+      <!-- Product Box -->
+      <g id="s1-box" filter="url(#cardShadow)">
+        <!-- Back/top lid perspective band -->
+        <polygon points="370,785 435,730 645,730 710,785" fill="url(#boxTop)" stroke="#CBD5E1" stroke-width="2" />
+        <!-- Front main body -->
+        <rect x="370" y="785" width="340" height="335" rx="22" fill="url(#boxFront)" stroke="#CBD5E1" stroke-width="2" />
+        <!-- Electric blue sealing tape -->
+        <polygon points="505,730 575,730 575,785 505,785" fill="#2563EB" />
+        <rect x="505" y="785" width="70" height="92" rx="6" fill="url(#blueGrad)" />
+        <!-- Subtle geometric handling icon on bottom-left of box -->
+        <rect x="405" y="1032" width="72" height="52" rx="10" fill="#E2E8F0" />
+        <path d="M 424 1068 L 424 1046 M 417 1053 L 424 1046 L 431 1053" stroke="#64748B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+        <path d="M 456 1068 L 456 1046 M 449 1053 L 456 1046 L 463 1053" stroke="#64748B" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round" fill="none" />
+        <!-- Abstract label placeholder lines on box -->
+        <rect x="520" y="1040" width="150" height="14" rx="7" fill="#CBD5E1" />
+        <rect x="570" y="1064" width="100" height="12" rx="6" fill="#CBD5E1" opacity="0.7" />
+      </g>
+
+      <!-- Sliding Barcode Tag emerging from right side of box -->
+      <g id="s1-tag" filter="url(#cardShadow)">
+        <!-- Connector dashed line -->
+        <line id="s1-tag-link" x1="680" y1="935" x2="735" y2="935" stroke="#60A5FA" stroke-width="3" stroke-dasharray="6 6" />
+        <!-- White tag card -->
+        <rect x="720" y="845" width="210" height="180" rx="20" fill="#FFFFFF" stroke="#3B82F6" stroke-width="3" />
+        <circle cx="745" cy="935" r="8" fill="#2563EB" />
+        <!-- Mini barcode bars inside tag -->
+        <g id="s1-tag-bars" transform="translate(768, 878)"></g>
+        <!-- Abstract dot strip under bars -->
+        <g fill="#94A3B8">
+          <circle cx="786" cy="996" r="4" /><circle cx="808" cy="996" r="4" />
+          <circle cx="830" cy="996" r="4" /><circle cx="852" cy="996" r="4" />
+          <circle cx="874" cy="996" r="4" /><circle cx="896" cy="996" r="4" />
+        </g>
+      </g>
+    </g>
+
+    <!-- ================= SCENE 2: BARCODE SCANNING + DATA PULSE ================= -->
+    <g id="scene2-group" opacity="0">
+      <!-- Outgoing curved data path to Scene 3 -->
+      <path id="s2-curve-bg" d="M 540 1055 C 540 1165, 760 1165, 860 1245" fill="none" stroke="#1E3A8A" stroke-width="6" stroke-linecap="round" opacity="0.5" />
+      <path id="s2-curve-active" d="M 540 1055 C 540 1165, 760 1165, 860 1245" fill="none" stroke="#3B82F6" stroke-width="6" stroke-linecap="round" stroke-dasharray="480" stroke-dashoffset="480" filter="url(#blueGlow)" />
+
+      <!-- Hero Barcode Card -->
+      <g id="s2-card" filter="url(#cardShadow)">
+        <rect x="240" y="610" width="600" height="410" rx="34" fill="url(#whiteCard)" stroke="#E2E8F0" stroke-width="2" />
+        <!-- Top subtle accent bar -->
+        <rect x="440" y="642" width="200" height="10" rx="5" fill="#E2E8F0" />
+        <!-- Dynamic 22 barcode bars generated by JS -->
+        <g id="s2-bars"></g>
+        <!-- Abstract geometric placeholder dots below barcode (no fake real-world numbers) -->
+        <g id="s2-dots" fill="#94A3B8"></g>
+
+        <!-- Glowing Scan Beam -->
+        <g id="s2-beam" opacity="0">
+          <rect x="215" y="700" width="650" height="72" fill="url(#beamGrad)" />
+          <line x1="215" y1="736" x2="865" y2="736" stroke="#60A5FA" stroke-width="4" filter="url(#blueGlow)" />
+          <line x1="215" y1="736" x2="865" y2="736" stroke="#FFFFFF" stroke-width="2" />
+        </g>
+
+        <!-- Animated Viewfinder Corner Brackets -->
+        <g id="s2-brackets" stroke="#3B82F6" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none" filter="url(#blueGlow)">
+          <path id="br-tl" d="M 214 662 L 214 584 L 292 584" />
+          <path id="br-tr" d="M 866 662 L 866 584 L 788 584" />
+          <path id="br-bl" d="M 214 968 L 214 1046 L 292 1046" />
+          <path id="br-br" d="M 866 968 L 866 1046 L 788 1046" />
+        </g>
+
+        <!-- Confirmation Check Badge -->
+        <g id="s2-check" opacity="0" transform="translate(808, 618)">
+          <circle cx="0" cy="0" r="42" fill="#2563EB" filter="url(#blueGlow)" />
+          <circle cx="0" cy="0" r="38" fill="url(#blueGrad)" />
+          <path d="M -16 2 L -4 14 L 18 -12" fill="none" stroke="#FFFFFF" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" />
+        </g>
+      </g>
+
+      <!-- Traveling Data Packets along the Bezier curve -->
+      <g id="s2-packets"></g>
+    </g>
+
+    <!-- ================= SCENE 3: CONCEPTUAL ITEM BASKET ================= -->
+    <g id="scene3-group" opacity="0">
+      <!-- Ground shadow -->
+      <ellipse id="s3-shadow" cx="540" cy="1185" rx="235" ry="26" fill="#030914" opacity="0.48" />
+
+      <!-- Basket Back Rim -->
+      <g id="s3-basket-wrap">
+        <rect x="260" y="715" width="560" height="430" rx="40" fill="#13264B" stroke="#3B82F6" stroke-width="3" filter="url(#cardShadow)" />
+        <!-- Inner recessed tray -->
+        <rect x="288" y="745" width="504" height="340" rx="26" fill="#0B1730" />
+
+        <!-- Three Item Tiles (animated independently along parabolic arcs into slots) -->
+        <!-- Slot 1 (y: 768) -->
+        <g id="s3-tile-1" opacity="0">
+          <rect x="312" y="766" width="456" height="86" rx="20" fill="#FFFFFF" />
+          <!-- Abstract Box Icon on right (RTL) -->
+          <rect x="692" y="781" width="56" height="56" rx="14" fill="#DBEAFE" />
+          <rect x="706" y="795" width="28" height="28" rx="6" fill="#2563EB" />
+          <!-- Geometric placeholder lines (NO real prices or text UI) -->
+          <rect x="490" y="793" width="176" height="14" rx="7" fill="#1E293B" />
+          <rect x="556" y="817" width="110" height="11" rx="5.5" fill="#94A3B8" />
+          <!-- Short geometric count pill on left -->
+          <rect x="336" y="795" width="74" height="28" rx="14" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2" />
+          <circle cx="373" cy="809" r="6" fill="#2563EB" />
+        </g>
+
+        <!-- Slot 2 (y: 872) -->
+        <g id="s3-tile-2" opacity="0">
+          <rect x="312" y="870" width="456" height="86" rx="20" fill="#FFFFFF" />
+          <!-- Abstract Bottle/Cylinder Icon -->
+          <rect x="692" y="885" width="56" height="56" rx="14" fill="#DBEAFE" />
+          <rect x="711" y="896" width="18" height="34" rx="7" fill="#2563EB" />
+          <rect x="714" y="891" width="12" height="7" rx="3" fill="#60A5FA" />
+          <!-- Geometric placeholder lines -->
+          <rect x="466" y="897" width="200" height="14" rx="7" fill="#1E293B" />
+          <rect x="536" y="921" width="130" height="11" rx="5.5" fill="#94A3B8" />
+          <rect x="336" y="899" width="74" height="28" rx="14" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2" />
+          <circle cx="363" cy="913" r="6" fill="#2563EB" />
+          <circle cx="383" cy="913" r="6" fill="#2563EB" />
+        </g>
+
+        <!-- Slot 3 (y: 974) -->
+        <g id="s3-tile-3" opacity="0">
+          <rect x="312" y="974" width="456" height="86" rx="20" fill="#FFFFFF" />
+          <!-- Abstract Pack/Bag Icon -->
+          <rect x="692" y="989" width="56" height="56" rx="14" fill="#DBEAFE" />
+          <path d="M 708 1007 L 732 1007 L 735 1033 L 705 1033 Z" fill="#2563EB" />
+          <path d="M 713 1007 C 713 998, 727 998, 727 1007" fill="none" stroke="#60A5FA" stroke-width="3.5" stroke-linecap="round" />
+          <!-- Geometric placeholder lines -->
+          <rect x="506" y="1001" width="160" height="14" rx="7" fill="#1E293B" />
+          <rect x="566" y="1025" width="100" height="11" rx="5.5" fill="#94A3B8" />
+          <rect x="336" y="1003" width="74" height="28" rx="14" fill="#EFF6FF" stroke="#93C5FD" stroke-width="2" />
+          <circle cx="355" cy="1017" r="5.5" fill="#2563EB" />
+          <circle cx="373" cy="1017" r="5.5" fill="#2563EB" />
+          <circle cx="391" cy="1017" r="5.5" fill="#2563EB" />
+        </g>
+
+        <!-- Bottom abstract progress dots on basket footer -->
+        <g transform="translate(540, 1114)">
+          <circle id="s3-dot-1" cx="42" cy="0" r="9" fill="#1E3A8A" />
+          <circle id="s3-dot-2" cx="0" cy="0" r="9" fill="#1E3A8A" />
+          <circle id="s3-dot-3" cx="-42" cy="0" r="9" fill="#1E3A8A" />
+        </g>
+      </g>
+
+      <!-- Impact ripple ring when tiles land -->
+      <circle id="s3-ripple" cx="540" cy="915" r="40" fill="none" stroke="#60A5FA" stroke-width="4" opacity="0" />
+    </g>
+
+    <!-- ================= SCENE 4: RECEIPT ASSEMBLY FROM BLANK LINES ================= -->
+    <g id="scene4-group" opacity="0">
+      <!-- Minimalist Printer Slot -->
+      <g id="s4-slot" filter="url(#cardShadow)">
+        <rect x="260" y="575" width="560" height="72" rx="36" fill="#162B52" stroke="#3B82F6" stroke-width="3" />
+        <rect x="305" y="604" width="470" height="16" rx="8" fill="#070E1C" />
+        <!-- Status LED -->
+        <circle id="s4-led" cx="792" cy="611" r="7" fill="#38BDF8" filter="url(#blueGlow)" />
+      </g>
+
+      <!-- Extruding Receipt Paper (clipped cleanly below slot) -->
+      <g clip-path="url(#receiptClip)" filter="url(#cardShadow)">
+        <g id="s4-receipt-paper">
+          <!-- White receipt body with serrated zigzag bottom teeth -->
+          <path d="M 330 612 L 750 612 L 750 1122
+                   L 729 1142 L 708 1122 L 687 1142 L 666 1122 L 645 1142 L 624 1122
+                   L 603 1142 L 582 1122 L 561 1142 L 540 1122 L 519 1142 L 498 1122
+                   L 477 1142 L 456 1122 L 435 1142 L 414 1122 L 393 1142 L 372 1122
+                   L 351 1142 L 330 1122 Z"
+                fill="url(#whiteCard)" />
+          <!-- Top header geometric emblem (abstract, no logo) -->
+          <rect x="490" y="652" width="100" height="14" rx="7" fill="#2563EB" opacity="0.85" />
+          <rect x="455" y="678" width="170" height="9" rx="4.5" fill="#CBD5E1" />
+
+          <!-- Dashed divider 1 -->
+          <line x1="368" y1="712" x2="712" y2="712" stroke="#CBD5E1" stroke-width="3" stroke-dasharray="10 8" />
+
+          <!-- 5 blank geometric line pairs (drawn right-to-left dynamically) -->
+          <g id="s4-lines"></g>
+
+          <!-- Dashed divider 2 -->
+          <line id="s4-div2" x1="368" y1="972" x2="712" y2="972" stroke="#94A3B8" stroke-width="3" stroke-dasharray="10 8" opacity="0" />
+
+          <!-- Summary thick placeholder bar -->
+          <rect id="s4-sum-r" x="530" y="1002" width="182" height="18" rx="9" fill="#0F1E3A" opacity="0" />
+          <rect id="s4-sum-l" x="368" y="1002" width="106" height="18" rx="9" fill="#2563EB" opacity="0" />
+        </g>
+      </g>
+
+      <!-- Completion Checkmark Seal -->
+      <g id="s4-check" transform="translate(540, 1132)" opacity="0">
+        <circle cx="0" cy="0" r="46" fill="#2563EB" filter="url(#blueGlow)" />
+        <circle cx="0" cy="0" r="40" fill="url(#blueGrad)" />
+        <path d="M -16 2 L -4 14 L 18 -12" fill="none" stroke="#FFFFFF" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" />
+        <!-- Radial burst ticks -->
+        <g id="s4-burst" stroke="#93C5FD" stroke-width="4" stroke-linecap="round"></g>
+      </g>
+    </g>
+
+    <!-- ================= SCENE 5: UNIFIED COHERENT RETAIL FLOW (AND COVER HERO) ================= -->
+    <g id="scene5-group" opacity="0">
+      <!-- Flow Connectors (RTL: Node 1 right -> Node 2 center -> Node 3 left) -->
+      <g id="s5-connectors">
+        <!-- Right-to-Center line -->
+        <line x1="704" y1="675" x2="652" y2="675" stroke="#1E3A8A" stroke-width="6" stroke-linecap="round" />
+        <line id="s5-conn-1" x1="704" y1="675" x2="652" y2="675" stroke="#3B82F6" stroke-width="6" stroke-linecap="round" stroke-dasharray="10 10" />
+        <!-- Arrowhead pointing left -->
+        <polygon points="646,675 660,666 660,684" fill="#60A5FA" />
+
+        <!-- Center-to-Left line -->
+        <line x1="428" y1="675" x2="376" y2="675" stroke="#1E3A8A" stroke-width="6" stroke-linecap="round" />
+        <line id="s5-conn-2" x1="428" y1="675" x2="376" y2="675" stroke="#3B82F6" stroke-width="6" stroke-linecap="round" stroke-dasharray="10 10" />
+        <!-- Arrowhead pointing left -->
+        <polygon points="370,675 384,666 384,684" fill="#60A5FA" />
+
+        <!-- Animated traveling light-pulse dots -->
+        <circle id="s5-pulse-1" cx="704" cy="675" r="7" fill="#FFFFFF" filter="url(#blueGlow)" />
+        <circle id="s5-pulse-2" cx="428" cy="675" r="7" fill="#FFFFFF" filter="url(#blueGlow)" />
+      </g>
+
+      <!-- NODE 1 (RIGHT, RTL): BARCODE -->
+      <g id="s5-node-1" filter="url(#cardShadow)">
+        <rect x="712" y="560" width="232" height="232" rx="34" fill="#13264B" stroke="#3B82F6" stroke-width="3" />
+        <rect x="742" y="608" width="172" height="136" rx="20" fill="#FFFFFF" />
+        <!-- Mini crisp barcode -->
+        <g transform="translate(760, 628)" fill="#0F1E3A">
+          <rect x="0" y="0" width="7" height="76" rx="2" />
+          <rect x="13" y="0" width="4" height="76" rx="2" />
+          <rect x="23" y="0" width="11" height="76" rx="2" />
+          <rect x="40" y="0" width="5" height="76" rx="2" />
+          <rect x="51" y="0" width="9" height="76" rx="2" />
+          <rect x="66" y="0" width="4" height="76" rx="2" />
+          <rect x="76" y="0" width="12" height="76" rx="2" />
+          <rect x="94" y="0" width="5" height="76" rx="2" />
+          <rect x="105" y="0" width="9" height="76" rx="2" />
+          <rect x="120" y="0" width="6" height="76" rx="2" />
+          <rect x="131" y="0" width="5" height="76" rx="2" />
+        </g>
+        <!-- Mini blue scan line -->
+        <line id="s5-mini-beam" x1="734" y1="675" x2="922" y2="675" stroke="#3B82F6" stroke-width="4" filter="url(#blueGlow)" />
+      </g>
+
+      <!-- NODE 2 (CENTER): BASKET -->
+      <g id="s5-node-2" filter="url(#cardShadow)">
+        <rect x="424" y="560" width="232" height="232" rx="34" fill="#13264B" stroke="#3B82F6" stroke-width="3" />
+        <rect x="454" y="596" width="172" height="160" rx="20" fill="#0B1730" stroke="#1E3A8A" stroke-width="2" />
+        <!-- 3 crisp mini tiles -->
+        <rect x="468" y="612" width="144" height="36" rx="10" fill="#FFFFFF" />
+        <rect x="578" y="620" width="22" height="20" rx="5" fill="#2563EB" />
+        <rect x="484" y="625" width="76" height="10" rx="5" fill="#94A3B8" />
+
+        <rect x="468" y="658" width="144" height="36" rx="10" fill="#FFFFFF" />
+        <rect x="578" y="666" width="22" height="20" rx="5" fill="#3B82F6" />
+        <rect x="494" y="671" width="66" height="10" rx="5" fill="#94A3B8" />
+
+        <rect x="468" y="704" width="144" height="36" rx="10" fill="#FFFFFF" />
+        <rect x="578" y="712" width="22" height="20" rx="5" fill="#60A5FA" />
+        <rect x="480" y="717" width="80" height="10" rx="5" fill="#94A3B8" />
+      </g>
+
+      <!-- NODE 3 (LEFT, RTL): RECEIPT -->
+      <g id="s5-node-3" filter="url(#cardShadow)">
+        <rect x="136" y="560" width="232" height="232" rx="34" fill="#13264B" stroke="#3B82F6" stroke-width="3" />
+        <!-- Mini receipt with serrated bottom -->
+        <path d="M 186 594 L 318 594 L 318 746 L 307 757 L 296 746 L 285 757 L 274 746 L 263 757 L 252 746 L 241 757 L 230 746 L 219 757 L 208 746 L 197 757 L 186 746 Z"
+              fill="#FFFFFF" />
+        <rect x="232" y="612" width="40" height="8" rx="4" fill="#2563EB" />
+        <rect x="204" y="636" width="96" height="9" rx="4.5" fill="#CBD5E1" />
+        <rect x="204" y="656" width="96" height="9" rx="4.5" fill="#CBD5E1" />
+        <rect x="204" y="676" width="96" height="9" rx="4.5" fill="#CBD5E1" />
+        <line x1="204" y1="700" x2="300" y2="700" stroke="#CBD5E1" stroke-width="2" stroke-dasharray="5 5" />
+        <rect x="242" y="714" width="58" height="11" rx="5.5" fill="#0F1E3A" />
+        <rect x="204" y="714" width="28" height="11" rx="5.5" fill="#2563EB" />
+        <!-- Mini checkmark dot -->
+        <circle cx="318" cy="602" r="20" fill="#2563EB" />
+        <path d="M 310 603 L 316 609 L 327 596" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+      </g>
+    </g>
+  </svg>
+
+  <!-- HTML Typography Layer (crisp RTL Vazirmatn) -->
+  <div id="ui-layer">
+    <!-- Persistent subtle conceptual badge (top-left of safe zone) -->
+    <div id="top-conceptual" class="conceptual-pill" style="opacity:0">
+      <span class="dot"></span>
+      <span>نمایش مفهومی</span>
+    </div>
+
+    <!-- Top-right 3-step progress rail (Scenes 2–5) -->
+    <div id="progress-rail" class="progress-rail" style="opacity:0">
+      <div id="rail-1" class="rail-step"><span class="rail-num">۰۱</span><span>شناسایی</span></div>
+      <div id="rail-2" class="rail-step"><span class="rail-num">۰۲</span><span>ثبت</span></div>
+      <div id="rail-3" class="rail-step"><span class="rail-num">۰۳</span><span>رسید</span></div>
+    </div>
+
+    <!-- Scene 1 Hook -->
+    <div id="s1-text" class="hook-wrap" style="opacity:0">
+      <div class="hook-kicker">از بارکد تا رسید</div>
+      <div class="hook-title">یک خرید ساده،<br/><span class="accent">چند مرحله داره؟</span></div>
+      <div id="s1-bar" class="hook-bar"></div>
+    </div>
+
+    <!-- Scene 2 Header -->
+    <div id="s2-text" class="step-header" style="opacity:0">
+      <div class="step-badge">مرحله ۰۱</div>
+      <div class="step-title">شناسایی کالا</div>
+      <div class="step-sub">اسکن بارکد و خوانش کد محصول</div>
+    </div>
+
+    <!-- Scene 3 Header -->
+    <div id="s3-text" class="step-header" style="opacity:0">
+      <div class="step-badge">مرحله ۰۲</div>
+      <div class="step-title">ثبت اقلام خرید</div>
+      <div class="step-sub">قرارگیری منظم اقلام در سبد مفهومی</div>
+    </div>
+
+    <!-- Scene 4 Header -->
+    <div id="s4-text" class="step-header" style="opacity:0">
+      <div class="step-badge">مرحله ۰۳</div>
+      <div class="step-title">ثبت و رسید</div>
+      <div class="step-sub">تجمیع ردیف‌ها و صدور رسید شفاف</div>
+    </div>
+
+    <!-- Scene 5 Header + Flow Labels + CTA -->
+    <div id="s5-header" class="s5-header" style="opacity:0">
+      <div class="s5-concept-badge">
+        <span style="width:11px;height:11px;border-radius:50%;background:#60A5FA;box-shadow:0 0 12px #60A5FA;"></span>
+        <span>نمایش مفهومی</span>
+      </div>
+      <div class="s5-title">یک مسیر منظم برای پیگیری خرید</div>
+    </div>
+
+    <div id="s5-labels" class="flow-labels" style="opacity:0">
+      <div class="flow-label-item">
+        <div class="flow-label-num">۰۱</div>
+        <div class="flow-label-text">شناسایی کالا</div>
+      </div>
+      <div class="flow-label-item">
+        <div class="flow-label-num">۰۲</div>
+        <div class="flow-label-text">ثبت اقلام</div>
+      </div>
+      <div class="flow-label-item">
+        <div class="flow-label-num">۰۳</div>
+        <div class="flow-label-text">صدور رسید</div>
+      </div>
+    </div>
+
+    <div id="s5-cta" class="cta-card" style="opacity:0">
+      <div class="cta-kicker">نظر شما چیه؟</div>
+      <div class="cta-question">کدوم مرحله خرید برات مهم‌تره؟</div>
+    </div>
+
+    <!-- Cover Title Layout -->
+    <div id="cover-ui" class="cover-wrap">
+      <div class="cover-badge">نمایش مفهومی</div>
+      <div class="cover-title">از بارکد تا رسید</div>
+      <div class="cover-sub">یک خرید ساده، چند مرحله داره؟</div>
+    </div>
+
+    <!-- Burned-in Subtitles -->
+    <div id="subtitle-box">
+      <div id="subtitle-pill"></div>
+    </div>
+  </div>
+</div>
+
+<script>
+// ==================== EASING & MATH HELPERS ====================
+const clamp = (v, a = 0, b = 1) => Math.max(a, Math.min(b, v));
+const lerp = (a, b, t) => a + (b - a) * t;
+const seg = (t, t0, t1) => clamp((t - t0) / (t1 - t0), 0, 1);
+
+function easeOutCubic(x) { return 1 - Math.pow(1 - x, 3); }
+function easeInOutCubic(x) { return x < 0.5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2; }
+function easeOutBack(x) {
+  const c1 = 1.70158, c3 = c1 + 1;
+  return 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2);
+}
+function easeOutExpo(x) { return x === 1 ? 1 : 1 - Math.pow(2, -10 * x); }
+
+// Cubic Bezier point evaluation
+function cubicBezier(p0, p1, p2, p3, t) {
+  const u = 1 - t;
+  return {
+    x: u*u*u*p0.x + 3*u*u*t*p1.x + 3*u*t*t*p2.x + t*t*t*p3.x,
+    y: u*u*u*p0.y + 3*u*u*t*p1.y + 3*u*t*t*p2.y + t*t*t*p3.y
+  };
+}
+
+// ==================== INITIALIZE PROCEDURAL VECTOR ELEMENTS ====================
+const SVG_NS = "http://www.w3.org/2000/svg";
+function el(tag, attrs = {}) {
+  const n = document.createElementNS(SVG_NS, tag);
+  for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, String(v));
+  return n;
+}
+
+// 1) Mini barcode bars inside Scene 1 tag
+const s1TagBars = document.getElementById("s1-tag-bars");
+const s1Widths = [8, 4, 12, 5, 9, 4, 11, 5, 8, 6, 4, 10];
+let xCursor = 0;
+const s1BarEls = [];
+s1Widths.forEach((w) => {
+  const r = el("rect", { x: xCursor, y: 0, width: w, height: 96, rx: 2, fill: "#0F1E3A" });
+  s1TagBars.appendChild(r);
+  s1BarEls.push(r);
+  xCursor += w + 5;
+});
+
+// 2) Hero barcode bars in Scene 2 (22 clean varied-width bars)
+const s2BarsG = document.getElementById("s2-bars");
+const s2DotsG = document.getElementById("s2-dots");
+const barPattern = [14, 7, 20, 8, 12, 6, 22, 8, 14, 6, 18, 9, 7, 20, 8, 14, 6, 18, 10, 7, 16, 10];
+const totalW = barPattern.reduce((a, b) => a + b + 9, -9);
+let bx = 540 - totalW / 2;
+const s2BarNodes = [];
+barPattern.forEach((w, idx) => {
+  const r = el("rect", {
+    x: bx, y: 690, width: w, height: 224, rx: 3, fill: "#0F1E3A"
+  });
+  s2BarsG.appendChild(r);
+  s2BarNodes.push({ el: r, x: bx + w / 2, w, baseH: 224 });
+  bx += w + 9;
+});
+for (let i = 0; i < 12; i++) {
+  const cx = 325 + i * 39;
+  s2DotsG.appendChild(el("circle", { cx, cy: 956, r: 6 }));
+}
+
+// 3) Traveling data packets in Scene 2
+const s2PacketsG = document.getElementById("s2-packets");
+const s2PacketEls = [];
+for (let i = 0; i < 3; i++) {
+  const c = el("circle", { cx: 540, cy: 1055, r: 12 - i * 2, fill: i === 0 ? "#FFFFFF" : "#60A5FA", filter: "url(#blueGlow)", opacity: 0 });
+  s2PacketsG.appendChild(c);
+  s2PacketEls.push(c);
+}
+
+// 4) Receipt blank geometric lines in Scene 4
+const s4LinesG = document.getElementById("s4-lines");
+const s4LineSpecs = [
+  { y: 742, rw: 186, lw: 72 },
+  { y: 786, rw: 152, lw: 84 },
+  { y: 830, rw: 204, lw: 64 },
+  { y: 874, rw: 168, lw: 78 },
+  { y: 918, rw: 192, lw: 68 },
+];
+const s4LineEls = s4LineSpecs.map((spec) => {
+  const rightBar = el("rect", { x: 712, y: spec.y, width: 0, height: 14, rx: 7, fill: "#1E293B" });
+  const leftBar = el("rect", { x: 368, y: spec.y, width: 0, height: 14, rx: 7, fill: "#94A3B8" });
+  s4LinesG.appendChild(rightBar);
+  s4LinesG.appendChild(leftBar);
+  return { rightBar, leftBar, ...spec };
+});
+
+// 5) Radial burst ticks for Scene 4 checkmark
+const s4BurstG = document.getElementById("s4-burst");
+const s4BurstEls = [];
+for (let i = 0; i < 8; i++) {
+  const ang = (i * Math.PI) / 4;
+  const l = el("line", { x1: 0, y1: 0, x2: 0, y2: 0 });
+  s4BurstG.appendChild(l);
+  s4BurstEls.push({ el: l, ang });
+}
+
+// ==================== SUBTITLES TIMELINE (EXACT SYNC TO SRT) ====================
+const SUBTITLES = [
+  { start: 0.15, end: 2.91, text: "یک خرید ساده از چند مرحله تشکیل می‌شه:" },
+  { start: 3.70, end: 4.82, text: "شناسایی کالا،" },
+  { start: 7.45, end: 8.42, text: "ثبت اقلام،" },
+  { start: 11.35, end: 12.44, text: "و صدور رسید." },
+  { start: 13.10, end: 16.93, text: "وقتی این مراحل منظم باشن، پیگیری خرید هم ساده‌تر می‌شه." },
+  { start: 17.25, end: 19.57, text: "شما کدوم مرحله رو مهم‌تر می‌دونید؟" },
+];
+
+// ==================== MAIN DETERMINISTIC TIMELINE RENDERER ====================
+window.renderFrame = function(t) {
+  document.getElementById("cover-ui").style.display = "none";
+
+  // Subtle living background orbits
+  document.getElementById("bg-ring-1").setAttribute("transform", `rotate(${t * 4.5} 540 860)`);
+  document.getElementById("bg-ring-2").setAttribute("transform", `rotate(${-t * 2.8} 540 860)`);
+
+  // Top conceptual pill (subtle in scenes 1-4, fades out when Scene 5 shows prominent conceptual badge)
+  const topConcept = document.getElementById("top-conceptual");
+  const tcIn = easeOutCubic(seg(t, 0.2, 0.7));
+  const tcOut = 1 - easeOutCubic(seg(t, 14.7, 15.1));
+  topConcept.style.opacity = (tcIn * tcOut).toFixed(3);
+
+  // Progress rail (visible Scenes 2–4, gently fades into Scene 5)
+  const rail = document.getElementById("progress-rail");
+  const railIn = easeOutCubic(seg(t, 2.85, 3.35));
+  const railOut = 1 - easeOutCubic(seg(t, 14.75, 15.15));
+  rail.style.opacity = (railIn * railOut).toFixed(3);
+  const r1 = document.getElementById("rail-1");
+  const r2 = document.getElementById("rail-2");
+  const r3 = document.getElementById("rail-3");
+  r1.className = "rail-step" + (t >= 3.0 && t < 7.0 ? " active" : t >= 7.0 ? " done" : "");
+  r2.className = "rail-step" + (t >= 7.0 && t < 11.0 ? " active" : t >= 11.0 ? " done" : "");
+  r3.className = "rail-step" + (t >= 11.0 ? " active" : "");
+
+  // ==================== SCENE 1 (0.0 – 3.0s) ====================
+  const s1G = document.getElementById("scene1-group");
+  const s1Text = document.getElementById("s1-text");
+  if (t < 3.25) {
+    const s1Out = 1 - easeInOutCubic(seg(t, 2.65, 3.15));
+    s1G.setAttribute("opacity", s1Out.toFixed(3));
+
+    // Hook text entrance
+    const htIn = easeOutCubic(seg(t, 0.05, 0.55));
+    s1Text.style.opacity = (htIn * s1Out).toFixed(3);
+    s1Text.style.transform = `translateY(${lerp(36, 0, htIn) - (1 - s1Out) * 28}px)`;
+    document.getElementById("s1-bar").style.transform = `scaleX(${easeOutExpo(seg(t, 0.25, 0.95))})`;
+
+    // Product box drop with squash & stretch
+    const dropP = seg(t, 0.12, 0.72);
+    const dropEase = easeOutBack(dropP);
+    const boxY = lerp(-240, 0, dropEase);
+    // Subtle squash on landing around t=0.55..0.85
+    const impact = Math.sin(seg(t, 0.45, 0.88) * Math.PI);
+    const sx = 1 + impact * 0.055;
+    const sy = 1 - impact * 0.055;
+    // Slide box slightly left when barcode tag emerges (1.35..2.0s)
+    const shiftX = lerp(0, -105, easeInOutCubic(seg(t, 1.30, 1.95)));
+    // Exit glide
+    const exitScale = lerp(1, 0.82, 1 - s1Out);
+    document.getElementById("s1-box").setAttribute(
+      "transform",
+      `translate(${shiftX}, ${boxY}) translate(540 1120) scale(${sx * exitScale}, ${sy * exitScale}) translate(-540 -1120)`
+    );
+    document.getElementById("s1-shadow").setAttribute("rx", String(lerp(60, 185, clamp(dropP * 1.4)) * exitScale));
+    document.getElementById("s1-shadow").setAttribute("cx", String(540 + shiftX));
+
+    // Barcode tag sliding out from right side of box
+    const tagP = easeOutBack(seg(t, 1.42, 2.08));
+    const tagX = lerp(-150, -35, tagP);
+    const tagScale = lerp(0.7, 1.05, tagP);
+    document.getElementById("s1-tag").setAttribute("opacity", clamp(seg(t, 1.38, 1.65)).toFixed(3));
+    document.getElementById("s1-tag").setAttribute(
+      "transform",
+      `translate(${tagX}, 0) translate(825 935) scale(${tagScale}) translate(-825 -935)`
+    );
+    // Staggered bar draw on tag
+    s1BarEls.forEach((b, i) => {
+      const bp = easeOutCubic(seg(t, 1.55 + i * 0.04, 1.85 + i * 0.04));
+      b.setAttribute("height", String(96 * bp));
+    });
+  } else {
+    s1G.setAttribute("opacity", "0");
+    s1Text.style.opacity = "0";
+  }
+
+  // ==================== SCENE 2 (3.0 – 7.0s) ====================
+  const s2G = document.getElementById("scene2-group");
+  const s2Text = document.getElementById("s2-text");
+  if (t >= 2.75 && t <= 7.25) {
+    const s2In = easeOutCubic(seg(t, 2.85, 3.35));
+    const s2Out = 1 - easeInOutCubic(seg(t, 6.65, 7.15));
+    const s2Alpha = s2In * s2Out;
+    s2G.setAttribute("opacity", s2Alpha.toFixed(3));
+
+    s2Text.style.opacity = s2Alpha.toFixed(3);
+    s2Text.style.transform = `translateY(${lerp(32, 0, s2In) - (1 - s2Out) * 24}px)`;
+
+    // Card entrance scale + slight upward shift when data path extends
+    const cardScale = lerp(0.78, 1.0, easeOutBack(seg(t, 2.85, 3.45))) * lerp(1.0, 0.92, easeInOutCubic(seg(t, 5.25, 6.1)));
+    const cardY = lerp(50, 0, s2In) + lerp(0, -32, easeInOutCubic(seg(t, 5.25, 6.1)));
+    document.getElementById("s2-card").setAttribute(
+      "transform",
+      `translate(0, ${cardY}) translate(540 815) scale(${cardScale}) translate(-540 -815)`
+    );
+
+    // Brackets snap-in
+    const brP = easeOutBack(seg(t, 3.05, 3.55));
+    const brSpread = lerp(34, 0, brP);
+    document.getElementById("br-tl").setAttribute("transform", `translate(${-brSpread}, ${-brSpread})`);
+    document.getElementById("br-tr").setAttribute("transform", `translate(${brSpread}, ${-brSpread})`);
+    document.getElementById("br-bl").setAttribute("transform", `translate(${-brSpread}, ${brSpread})`);
+    document.getElementById("br-br").setAttribute("transform", `translate(${brSpread}, ${brSpread})`);
+
+    // Laser scan beam sweeps down (3.40..4.35s) and back up (4.35..5.25s)
+    const beamG = document.getElementById("s2-beam");
+    if (t >= 3.35 && t <= 5.35) {
+      const bAlpha = seg(t, 3.35, 3.50) * (1 - seg(t, 5.15, 5.35));
+      beamG.setAttribute("opacity", bAlpha.toFixed(3));
+      let sweepY = 0;
+      if (t < 4.35) {
+        sweepY = lerp(-40, 210, easeInOutCubic(seg(t, 3.40, 4.35)));
+      } else {
+        sweepY = lerp(210, -35, easeInOutCubic(seg(t, 4.35, 5.25)));
+      }
+      beamG.setAttribute("transform", `translate(0, ${sweepY})`);
+
+      // Dynamic bar highlight wave as beam scans
+      const waveX = t < 4.35
+        ? lerp(280, 800, seg(t, 3.40, 4.35))
+        : lerp(800, 280, seg(t, 4.35, 5.25));
+      s2BarNodes.forEach((bn) => {
+        const dist = Math.abs(bn.x - waveX);
+        const glow = clamp(1 - dist / 85);
+        bn.el.setAttribute("fill", glow > 0.35 ? "#2563EB" : "#0F1E3A");
+        const dh = glow * 16;
+        bn.el.setAttribute("y", String(690 - dh / 2));
+        bn.el.setAttribute("height", String(bn.baseH + dh));
+      });
+    } else {
+      beamG.setAttribute("opacity", "0");
+      s2BarNodes.forEach((bn) => {
+        bn.el.setAttribute("fill", t > 5.35 ? "#1E3A8A" : "#0F1E3A");
+        bn.el.setAttribute("y", "690");
+        bn.el.setAttribute("height", String(bn.baseH));
+      });
+    }
+
+    // Check badge pops at 4.95s
+    const chkP = easeOutBack(seg(t, 4.95, 5.42));
+    document.getElementById("s2-check").setAttribute("opacity", clamp(seg(t, 4.95, 5.15)).toFixed(3));
+    document.getElementById("s2-check").setAttribute("transform", `translate(808, 618) scale(${chkP})`);
+
+    // Outgoing data Bezier curve + packets (5.35..6.9s)
+    const curveP = easeInOutCubic(seg(t, 5.35, 6.25));
+    document.getElementById("s2-curve-active").setAttribute("stroke-dashoffset", String(480 * (1 - curveP)));
+    const p0 = { x: 540, y: 1055 }, p1 = { x: 540, y: 1165 }, p2 = { x: 760, y: 1165 }, p3 = { x: 860, y: 1245 };
+    s2PacketEls.forEach((pk, idx) => {
+      const pt = seg(t, 5.55 + idx * 0.16, 6.65 + idx * 0.16);
+      if (pt > 0 && pt < 1) {
+        const pos = cubicBezier(p0, p1, p2, p3, easeInOutCubic(pt));
+        pk.setAttribute("cx", pos.x.toFixed(1));
+        pk.setAttribute("cy", pos.y.toFixed(1));
+        pk.setAttribute("opacity", String(Math.sin(pt * Math.PI)));
+      } else {
+        pk.setAttribute("opacity", "0");
+      }
+    });
+  } else {
+    s2G.setAttribute("opacity", "0");
+    s2Text.style.opacity = "0";
+  }
+
+  // ==================== SCENE 3 (7.0 – 11.0s) ====================
+  const s3G = document.getElementById("scene3-group");
+  const s3Text = document.getElementById("s3-text");
+  if (t >= 6.80 && t <= 11.25) {
+    const s3In = easeOutCubic(seg(t, 6.85, 7.35));
+    const s3Out = 1 - easeInOutCubic(seg(t, 10.65, 11.15));
+    const s3Alpha = s3In * s3Out;
+    s3G.setAttribute("opacity", s3Alpha.toFixed(3));
+    s3Text.style.opacity = s3Alpha.toFixed(3);
+    s3Text.style.transform = `translateY(${lerp(32, 0, s3In) - (1 - s3Out) * 24}px)`;
+
+    // Basket entrance + squash reaction on each tile landing (7.60, 8.35, 9.10)
+    let squash = 0;
+    [7.60, 8.35, 9.10].forEach((lt) => {
+      const p = seg(t, lt, lt + 0.34);
+      if (p > 0 && p < 1) squash += Math.sin(p * Math.PI) * 0.032;
+    });
+    const bScale = lerp(0.84, 1.0, easeOutBack(seg(t, 6.85, 7.42))) * lerp(1.0, 0.88, 1 - s3Out);
+    document.getElementById("s3-basket-wrap").setAttribute(
+      "transform",
+      `translate(540 930) scale(${bScale * (1 + squash)}, ${bScale * (1 - squash)}) translate(-540 -930)`
+    );
+
+    // 3 item tiles fly in along parabolic arcs
+    const tileStarts = [7.28, 8.03, 8.78];
+    const tileEls = [
+      document.getElementById("s3-tile-1"),
+      document.getElementById("s3-tile-2"),
+      document.getElementById("s3-tile-3"),
+    ];
+    const dotEls = [
+      document.getElementById("s3-dot-1"),
+      document.getElementById("s3-dot-2"),
+      document.getElementById("s3-dot-3"),
+    ];
+    tileStarts.forEach((ts, i) => {
+      const tp = seg(t, ts, ts + 0.42);
+      const te = easeOutBack(tp);
+      const xOff = lerp(240 * (i % 2 === 0 ? 1 : -1), 0, te);
+      const yOff = lerp(-150, 0, easeOutCubic(tp)) - Math.sin(tp * Math.PI) * 55;
+      const sc = lerp(0.76, 1.0, easeOutCubic(tp));
+      tileEls[i].setAttribute("opacity", clamp(tp * 2.2).toFixed(3));
+      tileEls[i].setAttribute(
+        "transform",
+        `translate(${xOff.toFixed(1)}, ${yOff.toFixed(1)}) translate(540 ${809 + i * 104}) scale(${sc.toFixed(3)}) translate(-540 ${-(809 + i * 104)})`
+      );
+      dotEls[i].setAttribute("fill", t >= ts + 0.32 ? "#3B82F6" : "#1E3A8A");
+    });
+
+    // Ripple ring on latest landing
+    const ripEl = document.getElementById("s3-ripple");
+    let ripActive = false;
+    [7.60, 8.35, 9.10].forEach((lt, i) => {
+      const rp = seg(t, lt, lt + 0.45);
+      if (rp > 0 && rp < 1) {
+        ripActive = true;
+        ripEl.setAttribute("cy", String(809 + i * 104));
+        ripEl.setAttribute("r", String(lerp(40, 210, easeOutCubic(rp))));
+        ripEl.setAttribute("opacity", ((1 - rp) * 0.55).toFixed(3));
+      }
+    });
+    if (!ripActive) ripEl.setAttribute("opacity", "0");
+  } else {
+    s3G.setAttribute("opacity", "0");
+    s3Text.style.opacity = "0";
+  }
+
+  // ==================== SCENE 4 (11.0 – 15.0s) ====================
+  const s4G = document.getElementById("scene4-group");
+  const s4Text = document.getElementById("s4-text");
+  if (t >= 10.80 && t <= 15.20) {
+    const s4In = easeOutCubic(seg(t, 10.85, 11.30));
+    const s4Out = 1 - easeInOutCubic(seg(t, 14.65, 15.10));
+    const s4Alpha = s4In * s4Out;
+    s4G.setAttribute("opacity", s4Alpha.toFixed(3));
+    s4Text.style.opacity = s4Alpha.toFixed(3);
+    s4Text.style.transform = `translateY(${lerp(32, 0, s4In) - (1 - s4Out) * 24}px)`;
+
+    // LED blink while printing
+    const ledBlink = t >= 11.35 && t <= 13.7 ? (0.45 + 0.55 * Math.abs(Math.sin(t * 14))) : 1.0;
+    document.getElementById("s4-led").setAttribute("opacity", ledBlink.toFixed(2));
+
+    // Extrude receipt paper smoothly from slot (11.30..13.55s)
+    const printP = easeOutCubic(seg(t, 11.30, 13.55));
+    const clipH = lerp(0, 560, printP);
+    document.getElementById("receipt-clip-rect").setAttribute("height", clipH.toFixed(1));
+    document.getElementById("s4-receipt-paper").setAttribute(
+      "transform",
+      `translate(0, ${lerp(-420, 0, printP).toFixed(1)})`
+    );
+
+    // Draw 5 geometric line pairs sequentially right-to-left
+    s4LineEls.forEach((item, idx) => {
+      const lp = easeOutCubic(seg(t, 11.65 + idx * 0.28, 12.10 + idx * 0.28));
+      const rw = item.rw * lp;
+      const lw = item.lw * lp;
+      item.rightBar.setAttribute("x", (712 - rw).toFixed(1));
+      item.rightBar.setAttribute("width", rw.toFixed(1));
+      item.leftBar.setAttribute("width", lw.toFixed(1));
+    });
+
+    // Divider 2 & summary bars
+    const sumP = easeOutCubic(seg(t, 13.25, 13.70));
+    document.getElementById("s4-div2").setAttribute("opacity", sumP.toFixed(3));
+    document.getElementById("s4-sum-r").setAttribute("opacity", sumP.toFixed(3));
+    document.getElementById("s4-sum-l").setAttribute("opacity", sumP.toFixed(3));
+
+    // Completion Checkmark Seal pops at 13.75s
+    const cP = easeOutBack(seg(t, 13.75, 14.25));
+    document.getElementById("s4-check").setAttribute("opacity", clamp(seg(t, 13.75, 13.95)).toFixed(3));
+    document.getElementById("s4-check").setAttribute("transform", `translate(540, 1132) scale(${cP.toFixed(3)})`);
+
+    // Burst ticks
+    const bp = seg(t, 13.82, 14.38);
+    s4BurstEls.forEach((b) => {
+      if (bp > 0 && bp < 1) {
+        const r1 = lerp(48, 72, easeOutCubic(bp));
+        const r2 = lerp(62, 82, easeOutCubic(bp));
+        b.el.setAttribute("x1", (Math.cos(b.ang) * r1).toFixed(1));
+        b.el.setAttribute("y1", (Math.sin(b.ang) * r1).toFixed(1));
+        b.el.setAttribute("x2", (Math.cos(b.ang) * r2).toFixed(1));
+        b.el.setAttribute("y2", (Math.sin(b.ang) * r2).toFixed(1));
+        b.el.setAttribute("opacity", (1 - bp).toFixed(3));
+      } else {
+        b.el.setAttribute("opacity", "0");
+      }
+    });
+  } else {
+    s4G.setAttribute("opacity", "0");
+    s4Text.style.opacity = "0";
+  }
+
+  // ==================== SCENE 5 (15.0 – 20.0s) ====================
+  const s5G = document.getElementById("scene5-group");
+  const s5Header = document.getElementById("s5-header");
+  const s5Labels = document.getElementById("s5-labels");
+  const s5Cta = document.getElementById("s5-cta");
+  if (t >= 14.80) {
+    const s5In = easeOutCubic(seg(t, 14.85, 15.40));
+    s5G.setAttribute("opacity", s5In.toFixed(3));
+
+    // Header
+    s5Header.style.opacity = s5In.toFixed(3);
+    s5Header.style.transform = `translateY(${lerp(28, 0, s5In)}px)`;
+
+    // Staggered 3 nodes entrance (RTL: Node 1 right -> Node 2 center -> Node 3 left)
+    const n1P = easeOutBack(seg(t, 14.95, 15.55));
+    const n2P = easeOutBack(seg(t, 15.18, 15.78));
+    const n3P = easeOutBack(seg(t, 15.40, 16.00));
+
+    // Gentle living pulse wave across the 3 nodes after 16.0s
+    const cycle = (t - 15.5) % 2.4;
+    const p1Pulse = 1 + 0.028 * Math.exp(-Math.pow((cycle - 0.4) / 0.25, 2));
+    const p2Pulse = 1 + 0.028 * Math.exp(-Math.pow((cycle - 1.1) / 0.25, 2));
+    const p3Pulse = 1 + 0.028 * Math.exp(-Math.pow((cycle - 1.8) / 0.25, 2));
+
+    document.getElementById("s5-node-1").setAttribute("transform", `translate(828 676) scale(${(n1P * p1Pulse).toFixed(3)}) translate(-828 -676)`);
+    document.getElementById("s5-node-2").setAttribute("transform", `translate(540 676) scale(${(n2P * p2Pulse).toFixed(3)}) translate(-540 -676)`);
+    document.getElementById("s5-node-3").setAttribute("transform", `translate(252 676) scale(${(n3P * p3Pulse).toFixed(3)}) translate(-252 -676)`);
+
+    // Subtle mini scan beam oscillation on Node 1
+    const miniBeamY = Math.sin(t * 4.5) * 32;
+    document.getElementById("s5-mini-beam").setAttribute("transform", `translate(0, ${miniBeamY.toFixed(1)})`);
+
+    // Animated dashed connectors + traveling light-pulse dots (right -> left)
+    const dashOff = (t * 42) % 20;
+    document.getElementById("s5-conn-1").setAttribute("stroke-dashoffset", String(dashOff.toFixed(1)));
+    document.getElementById("s5-conn-2").setAttribute("stroke-dashoffset", String(dashOff.toFixed(1)));
+    const dotT1 = ((t - 15.2) * 0.85) % 1;
+    const dotT2 = ((t - 15.6) * 0.85) % 1;
+    const p1El = document.getElementById("s5-pulse-1");
+    const p2El = document.getElementById("s5-pulse-2");
+    p1El.setAttribute("cx", String(lerp(704, 652, dotT1).toFixed(1)));
+    p1El.setAttribute("opacity", String(Math.sin(dotT1 * Math.PI).toFixed(2)));
+    p2El.setAttribute("cx", String(lerp(428, 376, dotT2).toFixed(1)));
+    p2El.setAttribute("opacity", String(Math.sin(dotT2 * Math.PI).toFixed(2)));
+
+    // Labels
+    const lblIn = easeOutCubic(seg(t, 15.45, 16.05));
+    s5Labels.style.opacity = lblIn.toFixed(3);
+    s5Labels.style.transform = `translateY(${lerp(22, 0, lblIn)}px)`;
+
+    // CTA Card entrance (16.25s)
+    const ctaIn = easeOutBack(seg(t, 16.20, 16.85));
+    s5Cta.style.opacity = clamp(seg(t, 16.20, 16.55)).toFixed(3);
+    s5Cta.style.transform = `translateY(${lerp(36, 0, easeOutCubic(seg(t, 16.20, 16.80)))}px) scale(${lerp(0.94, 1.0, ctaIn).toFixed(3)})`;
+  } else {
+    s5G.setAttribute("opacity", "0");
+    s5Header.style.opacity = "0";
+    s5Labels.style.opacity = "0";
+    s5Cta.style.opacity = "0";
+  }
+
+  // ==================== BURNED-IN PERSIAN SUBTITLES ====================
+  const subPill = document.getElementById("subtitle-pill");
+  let activeSub = null;
+  for (const s of SUBTITLES) {
+    if (t >= s.start && t <= s.end) {
+      activeSub = s;
+      break;
+    }
+  }
+  if (activeSub) {
+    subPill.textContent = activeSub.text;
+    const fadeIn = seg(t, activeSub.start, activeSub.start + 0.14);
+    const fadeOut = 1 - seg(t, activeSub.end - 0.14, activeSub.end);
+    subPill.style.opacity = (Math.min(fadeIn, fadeOut)).toFixed(3);
+  } else {
+    subPill.style.opacity = "0";
+  }
+};
+
+// ==================== CLEAN STATIC COVER RENDERER ====================
+window.renderCover = function() {
+  window.renderFrame(17.5);
+  document.getElementById("s5-header").style.opacity = "0";
+  document.getElementById("s5-cta").style.opacity = "0";
+  document.getElementById("subtitle-pill").style.opacity = "0";
+  document.getElementById("top-conceptual").style.opacity = "0";
+  document.getElementById("progress-rail").style.opacity = "0";
+  document.getElementById("cover-ui").style.display = "block";
+  // Shift the 3-node flow down nicely to sit centered below cover title
+  document.getElementById("scene5-group").setAttribute("transform", "translate(0, 160)");
+  document.getElementById("s5-labels").style.top = "985px";
+  document.getElementById("s5-labels").style.opacity = "1";
+};
+</script>
+</body>
+</html>
