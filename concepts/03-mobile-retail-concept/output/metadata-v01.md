@@ -40,7 +40,7 @@ The first full render took about 7 hours and the partial re-render about 2.
 
 ## Limitations
 
-- Brief contacts remain, one to three fast, motion-blurred frames each: about ten as goods burst out and the
+- Brief contacts remain, a few fast, motion-blurred frames each: about ten as goods burst out and the
   shelves leave the shop (frames 20–56), and two while docking (frames 244 and 303).
 - The sound was checked by measurement only. Nobody has listened to it yet.
 - The review used frames and measurements, not playback on a phone.
